@@ -2282,6 +2282,7 @@ input[type="checkbox"] {
 
 .beings-search-autocomplete {
     width: 100%;
+    position: relative;
 }
 
 .beings-search-shell .hub-suggestions {
@@ -2295,7 +2296,7 @@ input[type="checkbox"] {
 
 .search-input {
     flex: 2;
-    padding: 12px 16px;
+    padding: 12px 92px 12px 16px;
     border: 1px solid #555555;
     border-radius: 8px;
     background-color: #333333;
@@ -2310,6 +2311,59 @@ input[type="checkbox"] {
     outline: none;
     border-color: #00d4ff;
     box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.search-input-icons {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-icon-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #b9c4ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.search-icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.search-submit-btn:hover,
+.search-submit-btn:focus-visible {
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.16);
+}
+
+.search-clear-btn {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.search-clear-btn.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.search-clear-btn:hover,
+.search-clear-btn:focus-visible {
+    color: #ff7d7d;
+    background: rgba(255, 68, 68, 0.16);
 }
 
 .filter-select {
@@ -3261,8 +3315,8 @@ input[type="checkbox"] {
         flex-direction: column;
     }
     
-    .search-actions {
-        justify-content: center;
+    .search-input {
+        padding-right: 88px;
     }
     
     .species-header {
@@ -4200,7 +4254,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     padding: 30px 20px;
     background: rgba(0, 0, 0, 0.8);
     border-radius: 15px;
-    border: 1px solid #d4af37;
+    border: 1px solid #b38f2a;
 }
 
 .beings-header h1 {
@@ -4248,7 +4302,7 @@ small, .small, .btn, .badge, .tag, code, pre,
 .species-card {
     position: relative;
     background: rgba(0, 0, 0, 0.85);
-    border: 1px solid #d4af37;
+    border: 1px solid #b38f2a;
     border-radius: 15px;
     overflow: visible;
     transition: all 0.3s ease;
@@ -4275,7 +4329,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     height: 80px;
     border-radius: 50%;
     overflow: hidden;
-    border: 1px solid #d4af37;
+    border: 1px solid #b38f2a;
     background: #1a1a1a;
 }
 
@@ -4362,7 +4416,7 @@ small, .small, .btn, .badge, .tag, code, pre,
 
 .races-overlay-content {
     background: rgba(0, 0, 0, 0.95);
-    border: 1px solid #d4af37;
+    border: 1px solid #b38f2a;
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
@@ -4374,7 +4428,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     align-items: center;
     margin-bottom: 15px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #d4af37;
+    border-bottom: 1px solid #b38f2a;
 }
 
 .races-overlay-header h3 {
@@ -4438,7 +4492,7 @@ small, .small, .btn, .badge, .tag, code, pre,
 
 .race-item:hover {
     background: rgba(212, 175, 55, 0.1);
-    border-color: #d4af37;
+    border-color: #b38f2a;
     transform: translateX(5px);
 }
 
@@ -4448,7 +4502,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     height: 50px;
     border-radius: 50%;
     overflow: hidden;
-    border: 1px solid #d4af37;
+    border: 1px solid #b38f2a;
     background: #1a1a1a;
 }
 
@@ -4475,7 +4529,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     text-align: center;
     padding: 60px 20px;
     background: rgba(0, 0, 0, 0.8);
-    border: 1px dashed #d4af37;
+    border: 1px dashed #b38f2a;
     border-radius: 15px;
     grid-column: 1 / -1;
 }
@@ -4505,7 +4559,7 @@ small, .small, .btn, .badge, .tag, code, pre,
 /* Pagination */
 .pagination {
     background: rgba(0, 0, 0, 0.8);
-    border: 1px solid #d4af37;
+    border: 1px solid #b38f2a;
     border-radius: 15px;
     padding: 20px;
     margin-top: 30px;
@@ -4531,7 +4585,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     background: rgba(212, 175, 55, 0.2);
     color: #d4af37;
     text-decoration: none;
-    border: 1px solid #d4af37;
+    border: 1px solid #b38f2a;
     border-radius: 6px;
     font-size: 0.95em;
     transition: all 0.3s ease;

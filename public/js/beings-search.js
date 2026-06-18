@@ -67,6 +67,8 @@
 
         const input = document.getElementById('beings-search-input');
         const list = document.getElementById('beings-suggestions');
+        const clearButton = document.getElementById('beings-search-clear');
+        const form = shell.querySelector('.search-form');
         const endpoint = shell.dataset.suggestionsEndpoint;
         const scope = shell.dataset.scope || 'beings';
         const emptyLabel = shell.dataset.emptyLabel || 'No matching suggestion.';
@@ -78,6 +80,16 @@
 
         let latestQuery = '';
         let activeIndex = -1;
+        const initialSearch = (input.value || '').trim();
+
+        function updateClearVisibility() {
+            if (!clearButton) {
+                return;
+            }
+
+            const hasValue = (input.value || '').trim().length > 0;
+            clearButton.classList.toggle('is-visible', hasValue);
+        }
 
         const fetchSuggestions = debounce(function () {
             const query = (input.value || '').trim();
@@ -132,6 +144,20 @@
         }, 150);
 
         input.addEventListener('input', fetchSuggestions);
+        input.addEventListener('input', updateClearVisibility);
+
+        if (clearButton) {
+            clearButton.addEventListener('click', function () {
+                input.value = '';
+                list.innerHTML = '';
+                updateClearVisibility();
+                input.focus();
+
+                if (initialSearch && form) {
+                    window.location.href = form.action;
+                }
+            });
+        }
 
         input.addEventListener('keydown', function (event) {
             const entries = list.querySelectorAll('.hub-suggestion');
@@ -173,5 +199,7 @@
                 window.location.href = url;
             }
         });
+
+        updateClearVisibility();
     });
 })();

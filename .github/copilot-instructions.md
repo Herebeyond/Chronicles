@@ -375,10 +375,12 @@ World map viewer with clickable points of interest and admin editing functionali
 ### Beings Page Visual Refresh (June 2026)
 - Beings search/filter controls are rendered inside the page header to reduce top-level layout fragmentation.
 - Beings search now reuses Navigation-style autocomplete suggestions scoped to species and races; the old species dropdown filter was removed.
+- Beings search actions were converted to classic inline input icons (magnifier submit + clear `X`) instead of separate Search/Clear buttons.
 - Species cards use lighter borders with centered larger icons and simplified actions to improve scan flow.
 - The in-page races dropdown on beings cards was removed; the `Races` action now redirects to the species page so race URLs/routes remain reusable for future navigation behavior.
 - The species card action row was removed to keep cards minimal; race discovery remains through species page navigation.
 - Beings page border thickness was normalized to 1px in active design blocks to keep the UI visually lighter.
+- Beings gold-toned borders were darkened from `#d4af37` to a deeper tone for better contrast with dark backgrounds.
 
 ### Localization (June 2026)
 - Added a header locale switcher (`FR` / `EN`) available site-wide in the main layout.
