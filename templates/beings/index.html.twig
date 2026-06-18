@@ -27,25 +27,27 @@
                 <form method="GET" action="{{ path('beings_index') }}" class="search-form">
                     <div class="search-group">
                         <div class="beings-search-autocomplete">
-                            <input id="beings-search-input"
-                                   type="text"
-                                   name="search"
-                                   value="{{ search }}"
-                                   placeholder="{{ 'beings.index.search_placeholder'|trans }}"
-                                   class="search-input"
-                                   autocomplete="off"
-                                   aria-label="{{ 'beings.index.search_aria'|trans }}">
-                            <div class="search-input-icons">
-                                <button type="submit" class="search-icon-btn search-submit-btn" aria-label="{{ 'beings.index.search'|trans }}">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                        <path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.23-1.57l.27.28v.79L19 20.49 20.49 19l-4.99-5zM9.5 14A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z" />
-                                    </svg>
-                                </button>
-                                <button type="button" id="beings-search-clear" class="search-icon-btn search-clear-btn" aria-label="{{ 'beings.index.clear'|trans }}">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                        <path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.41L10.59 13.41 4.29 19.7 2.88 18.29 9.17 12 2.88 5.71 4.29 4.3l6.3 6.29 6.29-6.3z" />
-                                    </svg>
-                                </button>
+                            <div class="beings-search-input-wrap">
+                                <input id="beings-search-input"
+                                       type="text"
+                                       name="search"
+                                       value="{{ search }}"
+                                       placeholder="{{ 'beings.index.search_placeholder'|trans }}"
+                                       class="search-input"
+                                       autocomplete="off"
+                                       aria-label="{{ 'beings.index.search_aria'|trans }}">
+                                <div class="search-input-icons">
+                                    <button type="submit" class="search-icon-btn search-submit-btn" aria-label="{{ 'beings.index.search'|trans }}">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.23-1.57l.27.28v.79L19 20.49 20.49 19l-4.99-5zM9.5 14A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" id="beings-search-clear" class="search-icon-btn search-clear-btn" aria-label="{{ 'beings.index.clear'|trans }}">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <path d="M18.3 5.71 12 12l6.3 6.29-1.41 1.41L10.59 13.41 4.29 19.7 2.88 18.29 9.17 12 2.88 5.71 4.29 4.3l6.3 6.29 6.29-6.3z" />
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
                             <ul id="beings-suggestions" class="hub-suggestions" aria-live="polite"></ul>
                         </div>

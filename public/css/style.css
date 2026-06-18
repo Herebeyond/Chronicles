@@ -2282,6 +2282,9 @@ input[type="checkbox"] {
 
 .beings-search-autocomplete {
     width: 100%;
+}
+
+.beings-search-input-wrap {
     position: relative;
 }
 
@@ -2305,6 +2308,7 @@ input[type="checkbox"] {
     transition: border-color 0.3s ease;
     height: 48px;
     box-sizing: border-box;
+    width: 100%;
 }
 
 .search-input:focus {
@@ -2351,12 +2355,16 @@ input[type="checkbox"] {
 }
 
 .search-clear-btn {
-    opacity: 0;
+    opacity: 0.45;
+    color: #8f99c7;
+    background: rgba(143, 153, 199, 0.12);
     pointer-events: none;
 }
 
 .search-clear-btn.is-visible {
     opacity: 1;
+    color: #ff9b9b;
+    background: rgba(255, 68, 68, 0.16);
     pointer-events: auto;
 }
 
