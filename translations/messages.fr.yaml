@@ -1,0 +1,29 @@
+site:
+  title:
+    full: 'The Rift Chronicles - The Forgotten Worlds'
+
+header:
+  locale:
+    switcher_aria: 'Sélecteur de langue'
+  library: 'La Grande Bibliothèque'
+  nav:
+    navigation: 'Navigation'
+    beings: 'Êtres'
+    characters: 'Personnages'
+    ideas: 'Idées'
+    world_events: 'Événements mondiaux'
+    interactive_map: 'Carte interactive'
+    administration: 'Administration'
+    map_management: 'Gestion des cartes'
+    user_management: 'Gestion des utilisateurs'
+  auth:
+    welcome: 'Bienvenue'
+    profile: 'Mon profil'
+    edit_profile: 'Modifier mon profil'
+    change_password: 'Changer le mot de passe'
+    logout: 'Se déconnecter'
+    login: 'Se connecter'
+    register: "S'inscrire"
+  impersonation:
+    you_are_impersonating: 'Vous usurpez actuellement'
+    exit: "Quitter l'usurpation"

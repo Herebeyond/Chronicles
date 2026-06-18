@@ -379,6 +379,11 @@ World map viewer with clickable points of interest and admin editing functionali
 - The species card action row was removed to keep cards minimal; race discovery remains through species page navigation.
 - Beings page border thickness was normalized to 1px in active design blocks to keep the UI visually lighter.
 
+### Localization (June 2026)
+- Added a header locale switcher (`FR` / `EN`) available site-wide in the main layout.
+- Locale changes are persisted in session via `LocaleSubscriber` and `LocaleController` (`/locale/{locale}` route).
+- Symfony translator is enabled with project translation files under `translations/`.
+
 ### Architecture
 - Implemented with a **provider-based search system** for future extension:
   - `App\Search\HubSearchProviderInterface`

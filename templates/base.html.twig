@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app.request.locale|default('fr') }}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}The Rift Chronicles - The Forgotten Worlds{% endblock %}</title>
+        <title>{% block title %}{{ 'site.title.full'|trans }}{% endblock %}</title>
         <link rel="icon" href="{{ asset('images/icons/favicon.svg') }}">
         {# CSS architecture: theme.css (design tokens) → style.css (global) → page-scoped #}
         <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
@@ -18,8 +18,8 @@
     <body>
         {% if is_granted('ROLE_PREVIOUS_ADMIN') %}
         <div id="impersonation-banner">
-            ⚠️ You are impersonating <strong>{{ app.user.username }}</strong>
-            <a href="{{ path(app.request.get('_route', 'homepage'), app.request.get('_route_params', {})|merge({'_su': '_exit'})) }}">Exit impersonation</a>
+            ⚠️ {{ 'header.impersonation.you_are_impersonating'|trans }} <strong>{{ app.user.username }}</strong>
+            <a href="{{ path(app.request.get('_route', 'homepage'), app.request.get('_route_params', {})|merge({'_su': '_exit'})) }}">{{ 'header.impersonation.exit'|trans }}</a>
         </div>
         {% endif %}
         <div id="global">
@@ -42,49 +42,49 @@
                                  aria-expanded="false"
                                  data-nav-url="{{ path('hub_index') }}"
                                  onclick="window.location.href='{{ path('hub_index') }}'">
-                                <a>Navigation</a>
+                                <a>{{ 'header.nav.navigation'|trans }}</a>
                                 <img class="small-icon dropdown-arrow" src="{{ asset('images/icons/dropdown-arrow.svg') }}">
                             </div>
                             <ul class="dropdown" role="menu" aria-label="Navigation menu">
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('beings_index') }}'" role="menuitem" tabindex="-1">
-                                        <span>🧙‍♂️ Beings</span>
+                                        <span>🧙‍♂️ {{ 'header.nav.beings'|trans }}</span>
                                     </div>
                                 </li>
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('characters_index') }}'" role="menuitem" tabindex="-1">
-                                        <span>⚔️ Characters</span>
+                                        <span>⚔️ {{ 'header.nav.characters'|trans }}</span>
                                     </div>
                                 </li>
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('ideas_index') }}'" role="menuitem" tabindex="-1">
-                                        <span>🌟 Ideas</span>
+                                        <span>🌟 {{ 'header.nav.ideas'|trans }}</span>
                                     </div>
                                 </li>
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('world_events_index') }}'" role="menuitem" tabindex="-1">
-                                        <span>📅 Événements Mondiaux</span>
+                                        <span>📅 {{ 'header.nav.world_events'|trans }}</span>
                                     </div>
                                 </li>
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('map_index') }}'" role="menuitem" tabindex="-1">
-                                        <span>🗺️ Carte Interactive</span>
+                                        <span>🗺️ {{ 'header.nav.interactive_map'|trans }}</span>
                                     </div>
                                 </li>
                                 {% if is_granted('ROLE_ADMIN') %}
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('admin_dashboard') }}'" role="menuitem" tabindex="-1">
-                                        <span>⚙️ Administration</span>
+                                        <span>⚙️ {{ 'header.nav.administration'|trans }}</span>
                                     </div>
                                 </li>
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('admin_maps_index') }}'" role="menuitem" tabindex="-1">
-                                        <span>🗺️ Gestion Cartes</span>
+                                        <span>🗺️ {{ 'header.nav.map_management'|trans }}</span>
                                     </div>
                                 </li>
                                 <li class="dropdownFirstLevel" role="none">
                                     <div class="liIntro" onclick="window.location.href='{{ path('admin_users_index') }}'" role="menuitem" tabindex="-1">
-                                        <span>👥 Gestion Utilisateurs</span>
+                                        <span>👥 {{ 'header.nav.user_management'|trans }}</span>
                                     </div>
                                 </li>
                                 {% endif %}
@@ -101,10 +101,10 @@
                             <div id="user-info">
                                 <img id="user-icon" src="{{ asset(app.user.avatarUrl) }}" alt="User Icon">
                                 <span class="welcome-text">
-                                    Bienvenue<br>
+                                    {{ 'header.auth.welcome'|trans }}<br>
                                     {{ app.user.fullName }}!
                                     <a href="{{ path('profile') }}" title="Mon profil">
-                                        <img class="user-settings" src="{{ asset('images/icons/settings.png') }}" alt="Profil">
+                                        <img class="user-settings" src="{{ asset('images/icons/settings.png') }}" alt="{{ 'header.auth.profile'|trans }}">
                                     </a>
                                 </span>
                                 
@@ -118,44 +118,49 @@
                             {# Dropdown menu positioned relative to login-connected for centering #}
                             <ul class="user-dropdown-menu" role="menu">
                                 <li role="none">
-                                    <a href="{{ path('profile') }}" role="menuitem">Mon profil</a>
+                                    <a href="{{ path('profile') }}" role="menuitem">{{ 'header.auth.profile'|trans }}</a>
                                 </li>
                                 <li role="none">
-                                    <a href="{{ path('profile_edit') }}" role="menuitem">Modifier mon profil</a>
+                                    <a href="{{ path('profile_edit') }}" role="menuitem">{{ 'header.auth.edit_profile'|trans }}</a>
                                 </li>
                                 <li role="none">
-                                    <a href="{{ path('change_password') }}" role="menuitem">Changer le mot de passe</a>
+                                    <a href="{{ path('change_password') }}" role="menuitem">{{ 'header.auth.change_password'|trans }}</a>
                                 </li>
                                 {% if is_granted('ROLE_ADMIN') %}
                                 <li class="menu-separator" role="none"></li>
                                 <li role="none">
-                                    <a href="{{ path('admin_dashboard') }}" role="menuitem">Administration</a>
+                                    <a href="{{ path('admin_dashboard') }}" role="menuitem">{{ 'header.nav.administration'|trans }}</a>
                                 </li>
                                 <li role="none">
-                                    <a href="{{ path('admin_maps_index') }}" role="menuitem">Gestion des cartes</a>
+                                    <a href="{{ path('admin_maps_index') }}" role="menuitem">{{ 'header.nav.map_management'|trans }}</a>
                                 </li>
                                 <li role="none">
-                                    <a href="{{ path('admin_users_index') }}" role="menuitem">Gestion des utilisateurs</a>
+                                    <a href="{{ path('admin_users_index') }}" role="menuitem">{{ 'header.nav.user_management'|trans }}</a>
                                 </li>
                                 {% endif %}
                                 <li class="menu-separator" role="none"></li>
                                 <li role="none">
-                                    <a href="{{ path('logout') }}" role="menuitem">Se déconnecter</a>
+                                    <a href="{{ path('logout') }}" role="menuitem">{{ 'header.auth.logout'|trans }}</a>
                                 </li>
                             </ul>
                         </div>
                     {% else %}
                         <!-- Not logged in display -->
                         <div id="login-disconnected">
-                            <a href="{{ path('login') }}" class="auth-link">Se connecter</a>
+                            <a href="{{ path('login') }}" class="auth-link">{{ 'header.auth.login'|trans }}</a>
                             <span class="auth-separator"> &nbsp;|&nbsp; </span>
-                            <a href="{{ path('register') }}" class="auth-link">S'inscrire</a>
+                            <a href="{{ path('register') }}" class="auth-link">{{ 'header.auth.register'|trans }}</a>
                         </div>
                     {% endif %}
                 </div>
 
+                <div id="locale-switcher" aria-label="{{ 'header.locale.switcher_aria'|trans }}">
+                    <a class="locale-btn {{ app.request.locale == 'fr' ? 'active' : '' }}" href="{{ path('app_set_locale', {'locale': 'fr'}) ~ '?redirect=' ~ app.request.uri|url_encode }}">FR</a>
+                    <a class="locale-btn {{ app.request.locale == 'en' ? 'active' : '' }}" href="{{ path('app_set_locale', {'locale': 'en'}) ~ '?redirect=' ~ app.request.uri|url_encode }}">EN</a>
+                </div>
+
                 <div id="library-link">
-                    <a href="{{ path('homepage') }}" class="great-library">The Great Library</a>
+                    <a href="{{ path('homepage') }}" class="great-library">{{ 'header.library'|trans }}</a>
                 </div>
             </div>
 
