@@ -35,13 +35,9 @@ class BeingsController extends AbstractController
         $totalPages = ceil($totalSpecies / $perPage);
         $page = min($page, max(1, $totalPages));
         
-        // Get all species names for filter dropdown
-        $allSpecies = $speciesRepository->findAllNames();
-
         return $this->render('beings/index.html.twig', [
             'page_title' => 'Espèces et Races',
             'species' => $species,
-            'allSpecies' => $allSpecies,
             'search' => $searchTerm,
             'filterSpecie' => $filterSpecie,
             'currentPage' => $page,

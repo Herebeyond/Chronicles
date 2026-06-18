@@ -2280,6 +2280,19 @@ input[type="checkbox"] {
     align-items: center;
 }
 
+.beings-search-autocomplete {
+    width: 100%;
+}
+
+.beings-search-shell .hub-suggestions {
+    margin-top: 0.6rem;
+    text-align: left;
+}
+
+.beings-search-shell .hub-suggestion-text {
+    text-align: left;
+}
+
 .search-input {
     flex: 2;
     padding: 12px 16px;

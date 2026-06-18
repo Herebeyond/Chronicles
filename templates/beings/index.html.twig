@@ -5,6 +5,11 @@
 
 {% block page_title %}{{ page_title }}{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/hub-search.css') }}">
+{% endblock %}
+
 {% block body %}
 <div class="page-container">
     <!-- Beings Header -->
@@ -14,19 +19,24 @@
 
         <!-- Search and Filter Controls -->
         <div class="beings-controls">
-            <div class="search-section">
+            <div class="search-section beings-search-shell"
+                 data-suggestions-endpoint="{{ path('hub_suggestions') }}"
+                 data-scope="beings"
+                 data-empty-label="{{ 'beings.index.no_match'|trans }}"
+                 data-unavailable-label="{{ 'beings.index.search_unavailable'|trans }}">
                 <form method="GET" action="{{ path('beings_index') }}" class="search-form">
                     <div class="search-group">
-                        <input type="text" name="search" value="{{ search }}" 
-                               placeholder="{{ 'beings.index.search_placeholder'|trans }}" class="search-input">
-                        <select name="specie" class="filter-select">
-                            <option value="">{{ 'beings.index.all_species'|trans }}</option>
-                            {% for speciesName in allSpecies %}
-                                <option value="{{ speciesName }}" {{ filterSpecie == speciesName ? 'selected' : '' }}>
-                                    {{ speciesName }}
-                                </option>
-                            {% endfor %}
-                        </select>
+                        <div class="beings-search-autocomplete">
+                            <input id="beings-search-input"
+                                   type="text"
+                                   name="search"
+                                   value="{{ search }}"
+                                   placeholder="{{ 'beings.index.search_placeholder'|trans }}"
+                                   class="search-input"
+                                   autocomplete="off"
+                                   aria-label="{{ 'beings.index.search_aria'|trans }}">
+                            <ul id="beings-suggestions" class="hub-suggestions" aria-live="polite"></ul>
+                        </div>
                     </div>
                     <div class="search-actions">
                         <button type="submit" class="search-btn">{{ 'beings.index.search'|trans }}</button>
@@ -248,4 +258,9 @@ function addNewSpecies() {
 }
 {% endif %}
 </script>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script src="{{ asset('js/beings-search.js') }}"></script>
 {% endblock %}
