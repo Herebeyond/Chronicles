@@ -1,18 +1,19 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'messages' %}
 
-{% block title %}Personnages - The Rift Chronicles{% endblock %}
+{% block title %}{{ 'characters.index.title'|trans }}{% endblock %}
 
 {% block body %}
-    <button id="Return" onclick="window.history.back()">Retour</button>
+    <button id="Return" onclick="window.history.back()">{{ 'common.back'|trans }}</button>
 
     <div class="beings-header beings-header--compact">
-        <h1>Personnages</h1>
-        <p>Explorez les personnages, regroupés par espèce et par race.</p>
+        <h1>{{ 'characters.index.heading'|trans }}</h1>
+        <p>{{ 'characters.index.subtitle'|trans }}</p>
     </div>
 
     {% if is_granted('ROLE_ADMIN') %}
     <div class="margin-bottom-20">
-        <a href="{{ path('admin_characters') }}" class="btn-admin">Gérer les Personnages</a>
+        <a href="{{ path('admin_characters') }}" class="btn-admin">{{ 'characters.index.manage'|trans }}</a>
     </div>
     {% endif %}
 
@@ -20,22 +21,22 @@
     <div class="search-filter-form">
         <form method="GET">
             <div class="form-group">
-                <label>Rechercher un personnage</label>
-                <input type="text" name="search" value="{{ search }}" placeholder="Nom du personnage...">
+                <label>{{ 'characters.index.search_label'|trans }}</label>
+                <input type="text" name="search" value="{{ search }}" placeholder="{{ 'characters.index.search_placeholder'|trans }}">
             </div>
             <div class="form-group characters-filter-species">
-                <label>Filtrer par espèce</label>
+                <label>{{ 'characters.index.filter_species'|trans }}</label>
                 <select name="species">
-                    <option value="">Toutes les espèces</option>
+                    <option value="">{{ 'characters.index.all_species'|trans }}</option>
                     {% for specie in species %}
                         <option value="{{ specie.id }}" {% if species_filter == specie.id %}selected{% endif %}>{{ specie.name }}</option>
                     {% endfor %}
                 </select>
             </div>
             <div>
-                <button type="submit">Rechercher</button>
+                <button type="submit">{{ 'common.search'|trans }}</button>
                 {% if search or species_filter %}
-                    <a href="{{ path('characters_index') }}" class="btn-reset">Réinitialiser</a>
+                    <a href="{{ path('characters_index') }}" class="btn-reset">{{ 'common.reset'|trans }}</a>
                 {% endif %}
             </div>
         </form>
@@ -43,16 +44,16 @@
 
     {% if characters is empty %}
         <div class="no-content-message">
-            <h3>Aucun personnage trouvé</h3>
+            <h3>{{ 'characters.index.empty_title'|trans }}</h3>
             {% if search %}
-                <p>Aucun personnage ne correspond à votre recherche "{{ search }}".</p>
+                <p>{{ 'characters.index.empty_search'|trans({'%search%': search}) }}</p>
             {% elseif species_filter %}
-                <p>Aucun personnage trouvé pour l'espèce sélectionnée.</p>
+                <p>{{ 'characters.index.empty_species'|trans }}</p>
             {% else %}
-                <p>Il n'y a actuellement aucun personnage dans la base de données.</p>
+                <p>{{ 'characters.index.empty_default'|trans }}</p>
             {% endif %}
             {% if is_granted('ROLE_ADMIN') %}
-                <p><a href="{{ path('admin_characters') }}" class="btn">Créer le premier personnage</a></p>
+                <p><a href="{{ path('admin_characters') }}" class="btn">{{ 'characters.index.create_first'|trans }}</a></p>
             {% endif %}
         </div>
     {% else %}
@@ -77,7 +78,7 @@
                         {% for character in species_characters %}
                             {% set race_id = character.race ? ('race_' ~ character.race.id) : 'no_race' %}
                             {% set race_id_display = character.race ? character.race.id : 'no_race' %}
-                            {% set race_name = character.race ? character.race.name : 'Sans race' %}
+                            {% set race_name = character.race ? character.race.name : ('characters.index.no_race'|trans) %}
                             {% if not races_with_characters[race_id] is defined %}
                                 {% set races_with_characters = races_with_characters|merge({(race_id): {'name': race_name, 'id_display': race_id_display, 'characters': []}}) %}
                             {% endif %}

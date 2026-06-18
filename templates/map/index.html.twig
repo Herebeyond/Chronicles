@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'messages' %}
 
-{% block title %}🗺️ Carte Interactive - The Rift Chronicles{% endblock %}
+{% block title %}{{ 'map.index.title'|trans }}{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/map.css') }}">
@@ -15,27 +16,26 @@
         </div>
         <div class="map-help-tooltip" id="map-help-content">
             <div class="notification-content">
-                <h3>🗺️ Bienvenue sur la Carte Interactive des Mondes Oubliés !</h3>
-                <p id="dynamic-welcome-text">Explorez les vastes terres et découvrez les lieux, cités, donjons et autres points d'intérêt de ce royaume mystique.</p>
-                <p><strong>Comment explorer :</strong> Survolez les points colorés pour découvrir des informations sur chaque lieu.</p>
+                <h3>{{ 'map.index.help.title'|trans }}</h3>
+                <p id="dynamic-welcome-text">{{ 'map.index.help.description'|trans }}</p>
+                <p><strong>{{ 'map.index.help.how_to'|trans }}:</strong> {{ 'map.index.help.how_to_text'|trans }}</p>
             </div>
             <button class="tooltip-close" onclick="hideHelp()">&times;</button>
         </div>
     </div>
     
     <div class="map-view-container">
-        <h1 class="map-view-title">🗺️ Carte Interactive des Mondes Oubliés</h1>
+        <h1 class="map-view-title">{{ 'map.index.hero.title'|trans }}</h1>
         <p class="map-view-description">
-            Explorez les vastes terres des Mondes Oubliés. Survolez les points d'intérêt pour découvrir 
-            les lieux, cités, donjons et autres endroits importants de ce royaume mystique.
+            {{ 'map.index.hero.description'|trans }}
         </p>
         
         <!-- Map Selection Section -->
         <div class="map-selector-section">
-            <h3>🗺️ Choisir une carte</h3>
+            <h3>{{ 'map.index.selector.title'|trans }}</h3>
             <div class="map-selector-controls">
                 <div class="map-selector-group">
-                    <label for="map-selector">Couche de carte :</label>
+                    <label for="map-selector">{{ 'map.index.selector.layer'|trans }}:</label>
                     <select id="map-selector" class="map-select">
                         {% for mapData in maps %}
                             {% set map = mapData[0] is defined ? mapData[0] : mapData %}
@@ -46,7 +46,7 @@
                                 {{ map.name }} ({{ pointCount }} lieux)
                             </option>
                         {% else %}
-                            <option value="">Aucune carte disponible</option>
+                            <option value="">{{ 'map.index.selector.none'|trans }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -64,21 +64,21 @@
         </div>
         
         <div id="map-legend" class="map-legend">
-            <h3>🔍 Comment explorer :</h3>
+            <h3>{{ 'map.index.legend.title'|trans }}</h3>
             <ul>
-                <li>🖱️ <strong>Survolez</strong> les points pour voir les détails du lieu</li>
-                <li>🖱️ <strong>Cliquez</strong> sur un point pour voir plus de détails</li>
-                <li>🏰 <strong>Cités :</strong> Grandes villes et capitales</li>
-                <li>⚔️ <strong>Donjons :</strong> Lieux dangereux pleins de trésors</li>
-                <li>🏛️ <strong>Temples :</strong> Lieux sacrés et mystiques</li>
-                <li>📍 <strong>Lieux :</strong> Autres points d'intérêt</li>
+                <li>{{ 'map.index.legend.hover'|trans|raw }}</li>
+                <li>{{ 'map.index.legend.click'|trans|raw }}</li>
+                <li>{{ 'map.index.legend.cities'|trans|raw }}</li>
+                <li>{{ 'map.index.legend.dungeons'|trans|raw }}</li>
+                <li>{{ 'map.index.legend.temples'|trans|raw }}</li>
+                <li>{{ 'map.index.legend.places'|trans|raw }}</li>
             </ul>
             
             {% if is_granted('ROLE_ADMIN') %}
             <div class="admin-tools">
-                <p class="admin-tools-label"><em>Outils administrateur :</em></p>
+                <p class="admin-tools-label"><em>{{ 'map.index.admin_tools'|trans }}:</em></p>
                 <a href="{{ path('admin_maps_index') }}" class="admin-link">
-                    🔧 Gérer les Cartes
+                    {{ 'map.index.manage_maps'|trans }}
                 </a>
             </div>
             {% endif %}

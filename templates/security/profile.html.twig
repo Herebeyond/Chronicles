@@ -1,8 +1,9 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'messages' %}
 
-{% block title %}Mon profil{% endblock %}
+{% block title %}{{ 'security.profile.title'|trans }}{% endblock %}
 
-{% block page_title %}Profil utilisateur{% endblock %}
+{% block page_title %}{{ 'security.profile.page_title'|trans }}{% endblock %}
 
 {% block body %}
 
@@ -12,15 +13,15 @@
         <div class="profile-name">{{ user.fullName }}</div>
         <div class="profile-role-badge">
             {% if user.hasRole('ROLE_SUPER_ADMIN') %}
-                🔥 Super Administrateur
+                {{ 'security.profile.role.super_admin'|trans }}
             {% elseif user.hasRole('ROLE_ADMIN') %}
-                ⚡ Administrateur
+                {{ 'security.profile.role.admin'|trans }}
             {% elseif user.hasRole('ROLE_MODERATOR') %}
-                🛡️ Modérateur
+                {{ 'security.profile.role.moderator'|trans }}
             {% elseif user.hasRole('ROLE_USER') %}
-                👤 Utilisateur
+                {{ 'security.profile.role.user'|trans }}
             {% else %}
-                🆕 Nouveau membre
+                {{ 'security.profile.role.new_member'|trans }}
             {% endif %}
         </div>
     </div>
@@ -30,25 +31,25 @@
         <div class="profile-section">
             <h3 class="section-title">
                 <span>👤</span>
-                Informations personnelles
+                {{ 'security.profile.personal_info'|trans }}
             </h3>
             
             <div class="info-grid">
                 <div class="info-item">
-                    <div class="info-label">Nom d'utilisateur</div>
-                    <div class="info-value">{{ user.username ?? 'Non défini' }}</div>
+                    <div class="info-label">{{ 'security.profile.username'|trans }}</div>
+                    <div class="info-value">{{ user.username ?? ('common.not_set'|trans) }}</div>
                 </div>
                 <div class="info-item">
-                    <div class="info-label">Adresse email</div>
+                    <div class="info-label">{{ 'security.profile.email'|trans }}</div>
                     <div class="info-value">{{ user.email }}</div>
                 </div>
                 <div class="info-item">
-                    <div class="info-label">Prénom</div>
-                    <div class="info-value">{{ user.firstName ?? 'Non défini' }}</div>
+                    <div class="info-label">{{ 'security.profile.first_name'|trans }}</div>
+                    <div class="info-value">{{ user.firstName ?? ('common.not_set'|trans) }}</div>
                 </div>
                 <div class="info-item">
-                    <div class="info-label">Nom de famille</div>
-                    <div class="info-value">{{ user.lastName ?? 'Non défini' }}</div>
+                    <div class="info-label">{{ 'security.profile.last_name'|trans }}</div>
+                    <div class="info-value">{{ user.lastName ?? ('common.not_set'|trans) }}</div>
                 </div>
             </div>
         </div>
@@ -57,7 +58,7 @@
         <div class="profile-section">
             <h3 class="section-title">
                 <span>🔐</span>
-                Rôles et permissions
+                {{ 'security.profile.roles_permissions'|trans }}
             </h3>
             
             {% if user.hasAnyRoles %}
@@ -65,13 +66,13 @@
                     {% for role in user.roles %}
                         <span class="role-tag {% if role == 'ROLE_SUPER_ADMIN' or role == 'ROLE_ADMIN' %}admin{% elseif role == 'ROLE_MODERATOR' %}moderator{% else %}user{% endif %}">
                             {% if role == 'ROLE_SUPER_ADMIN' %}
-                                🔥 Super Administrateur
+                                {{ 'security.profile.role.super_admin'|trans }}
                             {% elseif role == 'ROLE_ADMIN' %}
-                                ⚡ Administrateur
+                                {{ 'security.profile.role.admin'|trans }}
                             {% elseif role == 'ROLE_MODERATOR' %}
-                                🛡️ Modérateur
+                                {{ 'security.profile.role.moderator'|trans }}
                             {% elseif role == 'ROLE_USER' %}
-                                👤 Utilisateur
+                                {{ 'security.profile.role.user'|trans }}
                             {% else %}
                                 {{ role }}
                             {% endif %}
@@ -79,7 +80,7 @@
                     {% endfor %}
                 </div>
             {% else %}
-                <p style="color: #7f8c8d; font-style: italic;">Aucun rôle assigné</p>
+                <p style="color: #7f8c8d; font-style: italic;">{{ 'security.profile.no_role'|trans }}</p>
             {% endif %}
         </div>
         
@@ -87,29 +88,29 @@
         <div class="profile-section">
             <h3 class="section-title">
                 <span>📊</span>
-                Informations du compte
+                {{ 'security.profile.account_info'|trans }}
             </h3>
             
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-number">{{ user.isActive ? '✅' : '❌' }}</div>
-                    <div class="stat-label">Statut du compte</div>
+                    <div class="stat-label">{{ 'security.profile.account_status'|trans }}</div>
                     <div style="margin-top: 5px; color: {{ user.isActive ? '#27ae60' : '#e74c3c' }}; font-weight: bold;">
-                        {{ user.isActive ? 'Actif' : 'Inactif' }}
+                        {{ user.isActive ? ('security.profile.active'|trans) : ('security.profile.inactive'|trans) }}
                     </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number">📅</div>
-                    <div class="stat-label">Membre depuis</div>
+                    <div class="stat-label">{{ 'security.profile.member_since'|trans }}</div>
                     <div style="margin-top: 5px; font-size: 14px; color: #2c3e50;">
-                        {{ user.createdAt ? user.createdAt|date('d/m/Y') : 'Date inconnue' }}
+                        {{ user.createdAt ? user.createdAt|date('d/m/Y') : ('security.profile.unknown_date'|trans) }}
                     </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number">🕒</div>
-                    <div class="stat-label">Dernière connexion</div>
+                    <div class="stat-label">{{ 'security.profile.last_login'|trans }}</div>
                     <div style="margin-top: 5px; font-size: 14px; color: #2c3e50;">
-                        {{ user.lastLoginAt ? user.lastLoginAt|date('d/m/Y H:i') : 'Jamais connecté' }}
+                        {{ user.lastLoginAt ? user.lastLoginAt|date('d/m/Y H:i') : ('security.profile.never_logged'|trans) }}
                     </div>
                 </div>
             </div>
@@ -119,27 +120,27 @@
         <div class="profile-section">
             <h3 class="section-title">
                 <span>⚙️</span>
-                Actions du compte
+                {{ 'security.profile.account_actions'|trans }}
             </h3>
             
             <div class="action-buttons">
                 <a href="{{ path('profile_edit') }}" class="btn-profile">
                     <span>✏️</span>
-                    Modifier mon profil
+                    {{ 'header.auth.edit_profile'|trans }}
                 </a>
                 <a href="{{ path('change_password') }}" class="btn-profile secondary">
                     <span>🔒</span>
-                    Changer mot de passe
+                    {{ 'header.auth.change_password'|trans }}
                 </a>
                 {% if is_granted('ROLE_ADMIN') %}
                     <a href="{{ path('admin_dashboard') }}" class="btn-profile">
                         <span>⚙️</span>
-                        Administration
+                        {{ 'header.nav.administration'|trans }}
                     </a>
                 {% endif %}
                 <a href="{{ path('homepage') }}" class="btn-profile secondary">
                     <span>🏠</span>
-                    Retour à l'accueil
+                    {{ 'security.profile.back_home'|trans }}
                 </a>
             </div>
         </div>

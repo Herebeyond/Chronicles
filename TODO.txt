@@ -7,6 +7,7 @@
 - [x] Created `public/js/password-utils.js`
 - [x] Removed iframe-based edit modal flow from beings/species management (2026-04-25)
 - [x] Added Navigation page (`/hub`) with base provider-based search architecture
+- [x] Added fixed-text translation infrastructure and FR/EN locale switcher in header
 
 ---
 
@@ -68,6 +69,9 @@
 - [ ] Add aliases/synonyms for page redirect queries (`being`, `chars`, etc.)
 - [ ] Add locale-aware normalization (accents/plurals)
 - [ ] Add caching for suggestion nodes to reduce DB reads
+
+### Localization Follow-up
+- [ ] Define and implement a strategy to translate flexible texts stored in database fields (user/admin-entered content)
 
 ### Search Quality Improvements
 - [ ] Improve typo tolerance / near-match scoring

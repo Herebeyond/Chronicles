@@ -1,37 +1,37 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'messages' %}
 
-{% block title %}The Rift Chronicles - The Forgotten Worlds{% endblock %}
+{% block title %}{{ 'site.title.full'|trans }}{% endblock %}
 
 {% block leftContent %}
     <div class="homepage-welcome">
-        <h2 class="welcome-title">🏰 Bienvenue dans les Chronicles</h2>
+        <h2 class="welcome-title">🏰 {{ 'home.welcome.title'|trans }}</h2>
         <p class="welcome-description">
-            Plongez dans l'univers des <strong>Chronicles</strong>, un système de gestion d'univers fictif 
-            qui vous permet de créer et organiser vos espèces, races et personnages fantastiques.
+            {{ 'home.welcome.description'|trans|raw }}
         </p>
         
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-number">{{ stats.species_count ?? 0 }}</div>
-                <div class="stat-label">Espèces</div>
+                <div class="stat-label">{{ 'home.stats.species'|trans }}</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number">{{ stats.races_count ?? 0 }}</div>
-                <div class="stat-label">Races</div>
+                <div class="stat-label">{{ 'home.stats.races'|trans }}</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number">{{ stats.characters_count ?? 0 }}</div>
-                <div class="stat-label">Personnages</div>
+                <div class="stat-label">{{ 'home.stats.characters'|trans }}</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number">{{ stats.average_age ?? 0 }}</div>
-                <div class="stat-label">Âge Moyen</div>
+                <div class="stat-label">{{ 'home.stats.avg_age'|trans }}</div>
             </div>
         </div>
 
         {% if recent_characters and recent_characters|length > 0 %}
         <div class="recent-section">
-            <h3 class="recent-title">📖 Personnages Récents</h3>
+            <h3 class="recent-title">📖 {{ 'home.recent.title'|trans }}</h3>
             <div class="recent-characters">
                 {% for character in recent_characters %}
                 <div class="recent-character">
@@ -49,12 +49,12 @@
         {% endif %}
 
         <div class="features-section">
-            <h3 class="features-title">✨ Fonctionnalités</h3>
+            <h3 class="features-title">✨ {{ 'home.features.title'|trans }}</h3>
             <ul class="features-list">
-                <li><span class="feature-icon">🧬</span> <strong>Espèces</strong> : Consultez les différentes espèces avec leurs descriptions</li>
-                <li><span class="feature-icon">👥</span> <strong>Races</strong> : Découvrez les races associées à chaque espèce</li>
-                <li><span class="feature-icon">🎭</span> <strong>Personnages</strong> : Explorez les personnages de cet univers</li>
-                <li><span class="feature-icon">🌌</span> <strong>Dimensions</strong> : Naviguez dans les différents plans d'existence</li>
+                <li><span class="feature-icon">🧬</span> {{ 'home.features.species'|trans|raw }}</li>
+                <li><span class="feature-icon">👥</span> {{ 'home.features.races'|trans|raw }}</li>
+                <li><span class="feature-icon">🎭</span> {{ 'home.features.characters'|trans|raw }}</li>
+                <li><span class="feature-icon">🌌</span> {{ 'home.features.dimensions'|trans|raw }}</li>
             </ul>
         </div>
 
@@ -62,15 +62,18 @@
         <div class="auth-prompt">
             <p class="auth-text">
                 <span class="auth-icon">🔐</span>
-                <a href="{{ path('login') }}" class="auth-link">Connectez-vous</a> pour accéder à toutes les fonctionnalités
-                ou <a href="{{ path('register') }}" class="auth-link">créez un compte</a> pour rejoindre l'aventure !
+                {{ 'home.auth.prompt.prefix'|trans }}
+                <a href="{{ path('login') }}" class="auth-link">{{ 'home.auth.prompt.login'|trans }}</a>
+                {{ 'home.auth.prompt.middle'|trans }}
+                <a href="{{ path('register') }}" class="auth-link">{{ 'home.auth.prompt.register'|trans }}</a>
+                {{ 'home.auth.prompt.suffix'|trans }}
             </p>
         </div>
         {% elseif not app.user.hasAnyRoles %}
         <div class="role-info">
             <p class="role-text">
                 <span class="info-icon">ℹ️</span>
-                Votre compte est en attente d'activation. Contactez un administrateur pour obtenir des permissions.
+                {{ 'home.auth.pending'|trans }}
             </p>
         </div>
         {% endif %}
@@ -81,15 +84,15 @@
     <div class="homepage-main">
         <div class="navigation-grid">
             <div class="nav-section">
-                <h2 class="nav-section-title">🗺️ Explorer l'Univers</h2>
+                <h2 class="nav-section-title">🗺️ {{ 'home.nav.explore_universe'|trans }}</h2>
                 <div class="nav-cards">
                     <a href="{{ path('beings_index') }}" class="nav-card beings-card">
                         <div class="nav-card-icon">🧬</div>
                         <div class="nav-card-content">
-                            <h3>Êtres Vivants</h3>
-                            <p>Découvrez les espèces et races qui peuplent cet univers</p>
+                            <h3>{{ 'home.nav.beings.title'|trans }}</h3>
+                            <p>{{ 'home.nav.beings.description'|trans }}</p>
                             <div class="nav-card-stats">
-                                {{ stats.species_count ?? 0 }} espèces • {{ stats.races_count ?? 0 }} races
+                                {{ 'home.nav.beings.stats'|trans({'%species%': stats.species_count ?? 0, '%races%': stats.races_count ?? 0}) }}
                             </div>
                         </div>
                     </a>
@@ -97,10 +100,10 @@
                     <a href="{{ path('characters_index') }}" class="nav-card characters-card">
                         <div class="nav-card-icon">🎭</div>
                         <div class="nav-card-content">
-                            <h3>Personnages</h3>
-                            <p>Explorez les héros, vilains et personnages de cette saga</p>
+                            <h3>{{ 'home.nav.characters.title'|trans }}</h3>
+                            <p>{{ 'home.nav.characters.description'|trans }}</p>
                             <div class="nav-card-stats">
-                                {{ stats.characters_count ?? 0 }} personnages créés
+                                {{ 'home.nav.characters.stats'|trans({'%count%': stats.characters_count ?? 0}) }}
                             </div>
                         </div>
                     </a>
@@ -108,18 +111,18 @@
                     <div class="nav-card disabled-card">
                         <div class="nav-card-icon">🌌</div>
                         <div class="nav-card-content">
-                            <h3>Dimensions</h3>
-                            <p>Naviguez dans les différents plans d'existence</p>
-                            <div class="nav-card-status">Bientôt disponible</div>
+                            <h3>{{ 'home.nav.dimensions.title'|trans }}</h3>
+                            <p>{{ 'home.nav.dimensions.description'|trans }}</p>
+                            <div class="nav-card-status">{{ 'home.nav.dimensions.status'|trans }}</div>
                         </div>
                     </div>
 
                     <div class="nav-card disabled-card">
                         <div class="nav-card-icon">💡</div>
                         <div class="nav-card-content">
-                            <h3>Idées & Concepts</h3>
-                            <p>Explorez les idées et concepts en développement</p>
-                            <div class="nav-card-status">En préparation</div>
+                            <h3>{{ 'home.nav.ideas.title'|trans }}</h3>
+                            <p>{{ 'home.nav.ideas.description'|trans }}</p>
+                            <div class="nav-card-status">{{ 'home.nav.ideas.status'|trans }}</div>
                         </div>
                     </div>
                 </div>
@@ -127,15 +130,15 @@
 
             {% if app.user %}
             <div class="nav-section">
-                <h2 class="nav-section-title">👤 Mon Espace</h2>
+                <h2 class="nav-section-title">👤 {{ 'home.nav.my_space'|trans }}</h2>
                 <div class="nav-cards">
                     <a href="{{ path('profile') }}" class="nav-card profile-card">
                         <div class="nav-card-icon">👤</div>
                         <div class="nav-card-content">
-                            <h3>Mon Profil</h3>
-                            <p>Gérez vos informations personnelles et préférences</p>
+                            <h3>{{ 'home.nav.profile.title'|trans }}</h3>
+                            <p>{{ 'home.nav.profile.description'|trans }}</p>
                             <div class="nav-card-stats">
-                                Connecté en tant que <strong>{{ app.user.username }}</strong>
+                                {{ 'home.nav.profile.logged_as'|trans }} <strong>{{ app.user.username }}</strong>
                             </div>
                         </div>
                     </a>
@@ -144,10 +147,10 @@
                     <a href="{{ path('admin_dashboard') }}" class="nav-card admin-card">
                         <div class="nav-card-icon">⚙️</div>
                         <div class="nav-card-content">
-                            <h3>Administration</h3>
-                            <p>Gérez les utilisateurs, espèces et contenu du site</p>
+                            <h3>{{ 'home.nav.admin.title'|trans }}</h3>
+                            <p>{{ 'home.nav.admin.description'|trans }}</p>
                             <div class="nav-card-stats">
-                                Accès administrateur
+                                {{ 'home.nav.admin.status'|trans }}
                             </div>
                         </div>
                     </a>

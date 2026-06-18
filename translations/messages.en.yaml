@@ -27,3 +27,264 @@ header:
   impersonation:
     you_are_impersonating: 'You are currently impersonating'
     exit: 'Exit impersonation'
+
+common:
+  cancel: 'Cancel'
+  add: 'Add'
+  back: 'Back'
+  search: 'Search'
+  reset: 'Reset'
+  previous: '« Previous'
+  next: 'Next »'
+  edit: '✏️ Edit'
+  not_set: 'Not set'
+
+home:
+  welcome:
+    title: 'Welcome to the Chronicles'
+    description: 'Dive into the <strong>Chronicles</strong> universe, a fictional world management system that lets you create and organize your fantasy species, races, and characters.'
+  stats:
+    species: 'Species'
+    races: 'Races'
+    characters: 'Characters'
+    avg_age: 'Average Age'
+  recent:
+    title: 'Recent Characters'
+  features:
+    title: 'Features'
+    species: '<strong>Species</strong>: Browse different species with their descriptions'
+    races: '<strong>Races</strong>: Discover races linked to each species'
+    characters: '<strong>Characters</strong>: Explore characters from this universe'
+    dimensions: '<strong>Dimensions</strong>: Navigate across different planes of existence'
+  auth:
+    prompt:
+      prefix: ''
+      login: 'Log in'
+      middle: ' to access all features, or '
+      register: 'create an account'
+      suffix: ' to join the adventure!'
+    pending: 'Your account is pending activation. Contact an administrator to obtain permissions.'
+  nav:
+    explore_universe: 'Explore the Universe'
+    beings:
+      title: 'Living Beings'
+      description: 'Discover species and races that inhabit this universe'
+      stats: '%species% species • %races% races'
+    characters:
+      title: 'Characters'
+      description: 'Explore heroes, villains, and characters of this saga'
+      stats: '%count% characters created'
+    dimensions:
+      title: 'Dimensions'
+      description: 'Navigate through different planes of existence'
+      status: 'Coming soon'
+    ideas:
+      title: 'Ideas & Concepts'
+      description: 'Explore ideas and concepts in development'
+      status: 'In preparation'
+    my_space: 'My Space'
+    profile:
+      title: 'My Profile'
+      description: 'Manage your personal information and preferences'
+      logged_as: 'Logged in as'
+    admin:
+      title: 'Administration'
+      description: 'Manage users, species, and site content'
+      status: 'Administrator access'
+
+world_events:
+  title: 'World Events'
+  timeline_title: 'Events Timeline'
+  empty: 'No events recorded.'
+  zoom_reset: 'Reset'
+  list_title: 'Events List'
+  start: 'Start'
+  end: 'End'
+  ongoing: 'Ongoing'
+  error:
+    missing_start: 'Event "%event%": Missing start date'
+    missing_end: 'Event "%event%": Missing end date'
+
+map:
+  index:
+    title: '🗺️ Interactive Map - The Rift Chronicles'
+    help:
+      title: '🗺️ Welcome to the Forgotten Worlds Interactive Map!'
+      description: 'Explore vast lands and discover locations, cities, dungeons, and other points of interest in this mystical realm.'
+      how_to: 'How to explore'
+      how_to_text: 'Hover over colored points to discover information about each location.'
+    hero:
+      title: '🗺️ Forgotten Worlds Interactive Map'
+      description: 'Explore the vast lands of the Forgotten Worlds. Hover over points of interest to discover locations, cities, dungeons, and other important places in this mystical realm.'
+    selector:
+      title: '🗺️ Choose a map'
+      layer: 'Map layer'
+      none: 'No map available'
+    legend:
+      title: '🔍 How to explore:'
+      hover: '🖱️ <strong>Hover</strong> points to see location details'
+      click: '🖱️ <strong>Click</strong> a point to see more details'
+      cities: '🏰 <strong>Cities:</strong> Major towns and capitals'
+      dungeons: '⚔️ <strong>Dungeons:</strong> Dangerous places full of treasure'
+      temples: '🏛️ <strong>Temples:</strong> Sacred and mystical places'
+      places: '📍 <strong>Places:</strong> Other points of interest'
+    admin_tools: 'Administrator tools'
+    manage_maps: '🔧 Manage maps'
+
+ideas:
+  index:
+    title: 'Universe Ideas Management'
+    hero:
+      title: '🌟 Universe Ideas Management'
+      subtitle: 'Centralized hub for all your fantasy universe concepts, lore, and creative ideas'
+    stats:
+      total: 'Total Ideas'
+      canon: 'Canon Ideas'
+      developing: 'In Development'
+      categories: 'Categories'
+    filters:
+      search_label: 'Search Ideas'
+      search_placeholder: 'Search titles, content, tags...'
+      category: 'Category'
+      all_categories: 'All Categories'
+      certainty: 'Certainty Level'
+      all_levels: 'All Levels'
+      status: 'Status'
+      all_status: 'All Status'
+      apply: '🔍 Filter'
+    actions:
+      add: '➕ Add New Idea'
+      quick_add: '✨ Quick Add'
+      bulk_import: '📥 Bulk Import'
+      export: '📤 Export Ideas'
+      manage_categories: '🏷️ Manage Categories'
+    empty: 'No ideas found. Start adding your creative concepts!'
+    empty_cta: 'Create Your First Idea'
+    pagination:
+      page_of: 'Page %page% of %total%'
+      first: '⟪ First'
+      previous: '⟨ Previous'
+      next: 'Next ⟩'
+      last: 'Last ⟫'
+  quick_add:
+    title: '✨ Quick Add Idea'
+    title_label: 'Title'
+    content_label: 'Content'
+    category: 'Category'
+    other: 'Other'
+    certainty: 'Certainty'
+    tags: 'Tags (comma separated)'
+    tags_placeholder: 'tag1, tag2, tag3'
+    submit: '✨ Add Idea'
+  bulk:
+    title: '📥 Bulk Import Ideas'
+    instructions_title: 'Import Format Instructions:'
+    instructions_text: 'Enter your ideas in the text format below. Each idea should be separated by "---" on its own line.'
+    text_label: 'Ideas Text (use format above)'
+    default_category: 'Default Category'
+    default_certainty: 'Default Certainty'
+    submit: '🚀 Import Ideas'
+  category:
+    title: '🏷️ Category Management'
+    add_label: 'Add New Category:'
+    add_placeholder: 'Enter new category name...'
+    existing: 'Existing Categories:'
+  modal:
+    create_title: '➕ Create New Idea'
+    edit_title: '✏️ Edit Idea'
+    loading_form: 'Loading form...'
+    error_load_status: 'Failed to load form (Status: '
+    error_load: 'Failed to load form'
+  values:
+    certainty:
+      idea: 'Idea'
+      not_sure: 'Not Sure'
+      developing: 'Developing'
+      established: 'Established'
+      canon: 'Canon'
+    status:
+      draft: 'Draft'
+      need_correction: 'Need Correction'
+      in_progress: 'In Progress'
+      review: 'Review'
+      finalized: 'Finalized'
+      archived: 'Archived'
+
+beings:
+  index:
+    title: 'Species and Creatures'
+    subtitle: 'Explore the diverse species and races that inhabit the Forgotten Worlds'
+    search_placeholder: 'Search species, races, or content...'
+    all_species: 'All Species'
+    search: 'Search'
+    clear: 'Clear'
+    manage_species: 'Manage Species'
+    results_for: 'Results for "<strong>%search%</strong>"'
+    results_in: 'in'
+    showing: 'Showing'
+    species_label: 'species'
+    results_count: '%count% species found'
+    no_species: 'No species found.'
+    add_species: 'Add New Species'
+    admin:
+      modal_title: '⚙️ Species & Races Management'
+      create_species: '➕ Create Species'
+      create_race: '➕ Create Race'
+      existing_species: 'Existing Species'
+      full_management: '📊 Open Full Management'
+      confirm_delete_species: 'Are you sure you want to delete species "%name%"? This will also delete all related races and characters.'
+      confirm_delete_race: 'Are you sure you want to delete race "%name%"? This will also delete all related characters.'
+
+characters:
+  index:
+    title: 'Characters - The Rift Chronicles'
+    heading: 'Characters'
+    subtitle: 'Explore characters grouped by species and race.'
+    manage: 'Manage Characters'
+    search_label: 'Search for a character'
+    search_placeholder: 'Character name...'
+    filter_species: 'Filter by species'
+    all_species: 'All species'
+    empty_title: 'No characters found'
+    empty_search: 'No character matches your search "%search%".'
+    empty_species: 'No characters found for the selected species.'
+    empty_default: 'There are currently no characters in the database.'
+    create_first: 'Create the first character'
+    no_race: 'No race'
+
+security:
+  login:
+    title: 'Login'
+    page_title: 'Login to Chronicles'
+    error: 'Error'
+    logged_as: 'You are logged in as'
+    username_or_email: 'Email or username'
+    password: 'Password'
+    remember_me: 'Remember me'
+    no_account: "Don't have an account yet? Sign up"
+  profile:
+    title: 'My profile'
+    page_title: 'User profile'
+    personal_info: 'Personal information'
+    username: 'Username'
+    email: 'Email address'
+    first_name: 'First name'
+    last_name: 'Last name'
+    roles_permissions: 'Roles and permissions'
+    no_role: 'No role assigned'
+    account_info: 'Account information'
+    account_status: 'Account status'
+    active: 'Active'
+    inactive: 'Inactive'
+    member_since: 'Member since'
+    unknown_date: 'Unknown date'
+    last_login: 'Last login'
+    never_logged: 'Never logged in'
+    account_actions: 'Account actions'
+    back_home: 'Back to home'
+    role:
+      super_admin: '🔥 Super Administrator'
+      admin: '⚡ Administrator'
+      moderator: '🛡️ Moderator'
+      user: '👤 User'
+      new_member: '🆕 New member'

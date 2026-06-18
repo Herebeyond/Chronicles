@@ -1,13 +1,14 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'messages' %}
 
-{% block title %}Événements Mondiaux{% endblock %}
+{% block title %}{{ 'world_events.title'|trans }}{% endblock %}
 
 {% block body %}
 <div class="content-container">
-    <h1>Chronologie des Événements</h1>
+    <h1>{{ 'world_events.timeline_title'|trans }}</h1>
     
     {% if events is empty %}
-        <p class="no-content">Aucun événement enregistré.</p>
+        <p class="no-content">{{ 'world_events.empty'|trans }}</p>
     {% else %}
         {# Timeline Box #}
         <div class="timeline-box">
@@ -15,7 +16,7 @@
                 <button class="zoom-btn" data-action="zoom-out">−</button>
                 <span class="zoom-level">100%</span>
                 <button class="zoom-btn" data-action="zoom-in">+</button>
-                <button class="zoom-btn" data-action="zoom-reset">Réinitialiser</button>
+                <button class="zoom-btn" data-action="zoom-reset">{{ 'world_events.zoom_reset'|trans }}</button>
             </div>
             
             <div class="timeline-viewport">
@@ -24,11 +25,11 @@
                         {# Validation: Check for missing required dates (except last event for end date) #}
                         {% if event.startYear is null or event.startMonth is null or event.startDay is null %}
                             <div class="timeline-error">
-                                ⚠️ Événement "{{ event.title }}" : Date de début manquante
+                                ⚠️ {{ 'world_events.error.missing_start'|trans({'%event%': event.title}) }}
                             </div>
                         {% elseif not loop.last and not event.isOngoing and (event.endYear is null or event.endMonth is null or event.endDay is null) %}
                             <div class="timeline-error">
-                                ⚠️ Événement "{{ event.title }}" : Date de fin manquante
+                                ⚠️ {{ 'world_events.error.missing_end'|trans({'%event%': event.title}) }}
                             </div>
                         {% else %}
                             <div class="timeline-segment" 
@@ -47,16 +48,16 @@
 
         {# Events List #}
         <div class="events-list" style="margin-top: 40px;">
-            <h2>Liste des Événements</h2>
+            <h2>{{ 'world_events.list_title'|trans }}</h2>
             {% for event in events %}
                 <div class="event-item">
                     <h3 class="event-title" style="color: {{ event.color }};">{{ event.title }}</h3>
                     <div class="event-date">
-                        <strong>Début :</strong> {{ event.startDay }}/{{ event.startMonth }}/{{ event.startYear }}
+                        <strong>{{ 'world_events.start'|trans }}:</strong> {{ event.startDay }}/{{ event.startMonth }}/{{ event.startYear }}
                         {% if event.isOngoing %}
-                            | <span class="badge-ongoing">En cours</span>
+                            | <span class="badge-ongoing">{{ 'world_events.ongoing'|trans }}</span>
                         {% else %}
-                            | <strong>Fin :</strong> {{ event.endDay }}/{{ event.endMonth }}/{{ event.endYear }}
+                            | <strong>{{ 'world_events.end'|trans }}:</strong> {{ event.endDay }}/{{ event.endMonth }}/{{ event.endYear }}
                         {% endif %}
                     </div>
                     {% if event.description %}

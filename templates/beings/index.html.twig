@@ -1,4 +1,5 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'messages' %}
 
 {% block title %}{{ page_title }} - {{ parent() }}{% endblock %}
 
@@ -8,8 +9,8 @@
 <div class="page-container">
     <!-- Beings Header -->
     <div class="beings-header">
-        <h1>Espèces et Créatures</h1>
-        <p>Explorez les diverses espèces et races qui habitent les Mondes Oubliés</p>
+        <h1>{{ 'beings.index.title'|trans }}</h1>
+        <p>{{ 'beings.index.subtitle'|trans }}</p>
 
         <!-- Search and Filter Controls -->
         <div class="beings-controls">
@@ -17,9 +18,9 @@
                 <form method="GET" action="{{ path('beings_index') }}" class="search-form">
                     <div class="search-group">
                         <input type="text" name="search" value="{{ search }}" 
-                               placeholder="Rechercher des espèces, races ou contenus..." class="search-input">
+                               placeholder="{{ 'beings.index.search_placeholder'|trans }}" class="search-input">
                         <select name="specie" class="filter-select">
-                            <option value="">Toutes les Espèces</option>
+                            <option value="">{{ 'beings.index.all_species'|trans }}</option>
                             {% for speciesName in allSpecies %}
                                 <option value="{{ speciesName }}" {{ filterSpecie == speciesName ? 'selected' : '' }}>
                                     {{ speciesName }}
@@ -28,8 +29,8 @@
                         </select>
                     </div>
                     <div class="search-actions">
-                        <button type="submit" class="search-btn">Rechercher</button>
-                        <a href="{{ path('beings_index') }}" class="clear-btn">Effacer</a>
+                        <button type="submit" class="search-btn">{{ 'beings.index.search'|trans }}</button>
+                        <a href="{{ path('beings_index') }}" class="clear-btn">{{ 'beings.index.clear'|trans }}</a>
                     </div>
                 </form>
             </div>
@@ -38,7 +39,7 @@
         {% if is_granted('ROLE_ADMIN') %}
         <div class="admin-tools">
             <button class="admin-btn" onclick="openAdminModal()">
-                <span>⚙️</span> Gérer les Espèces
+                <span>⚙️</span> {{ 'beings.index.manage_species'|trans }}
             </button>
         </div>
         {% endif %}
@@ -49,13 +50,13 @@
     <div class="results-summary">
         <p>
             {% if search is not empty %}
-                Résultats pour "<strong>{{ search }}</strong>"
+                {{ 'beings.index.results_for'|trans({'%search%': search})|raw }}
             {% endif %}
             {% if filterSpecie is not empty %}
-                {% if search is not empty %} dans {% else %}Affichage {% endif %}
-                l'espèce : <strong>{{ filterSpecie }}</strong>
+                {% if search is not empty %} {{ 'beings.index.results_in'|trans }} {% else %}{{ 'beings.index.showing'|trans }} {% endif %}
+                {{ 'beings.index.species_label'|trans }}: <strong>{{ filterSpecie }}</strong>
             {% endif %}
-            - {{ totalSpecies }} espèce(s) trouvée(s)
+            - {{ 'beings.index.results_count'|trans({'%count%': totalSpecies}) }}
         </p>
     </div>
     {% endif %}
@@ -92,10 +93,10 @@
             </div>
         {% else %}
             <div class="no-results">
-                <p>Aucune espèce trouvée.</p>
+                <p>{{ 'beings.index.no_species'|trans }}</p>
                 {% if is_granted('ROLE_ADMIN') %}
                 <button class="btn-primary" onclick="addNewSpecies()">
-                    Ajouter une Nouvelle Espèce
+                    {{ 'beings.index.add_species'|trans }}
                 </button>
                 {% endif %}
             </div>
@@ -107,7 +108,7 @@
     <div class="pagination">
         {% if currentPage > 1 %}
             <a href="{{ path('beings_index', {'page': currentPage - 1, 'search': search, 'specie': filterSpecie}) }}" class="pagination-btn">
-                « Précédent
+                {{ 'common.previous'|trans }}
             </a>
         {% endif %}
         
@@ -127,7 +128,7 @@
         
         {% if currentPage < totalPages %}
             <a href="{{ path('beings_index', {'page': currentPage + 1, 'search': search, 'specie': filterSpecie}) }}" class="pagination-btn">
-                Suivant »
+                {{ 'common.next'|trans }}
             </a>
         {% endif %}
     </div>
@@ -139,7 +140,7 @@
 <div id="adminModal" class="modal" style="display: none;" onclick="closeAdminModal()">
     <div class="modal-content modal-large" onclick="event.stopPropagation()">
         <div class="modal-header">
-            <h2>⚙️ Gestion des Espèces & Races</h2>
+            <h2>{{ 'beings.index.admin.modal_title'|trans }}</h2>
             <button class="modal-close" onclick="closeAdminModal()">×</button>
         </div>
         
@@ -147,16 +148,16 @@
             <!-- Quick Actions -->
             <div class="admin-quick-actions">
                 <button class="btn btn-primary" onclick="window.location.href='{{ path('admin_species_new') }}'">
-                    ➕ Créer une Espèce
+                    {{ 'beings.index.admin.create_species'|trans }}
                 </button>
                 <button class="btn btn-primary" onclick="window.location.href='{{ path('admin_race_new') }}'">
-                    ➕ Créer une Race
+                    {{ 'beings.index.admin.create_race'|trans }}
                 </button>
             </div>
 
             <!-- Species List -->
             <div class="admin-section">
-                <h3>Espèces Existantes</h3>
+                <h3>{{ 'beings.index.admin.existing_species'|trans }}</h3>
                 <div class="admin-entities-list">
                     {% for speciesItem in species %}
                         <div class="admin-entity-item">
@@ -176,7 +177,7 @@
                             </div>
                             <div class="admin-entity-actions">
                                 <button class="btn btn-sm btn-outline" onclick="window.location.href='{{ path('admin_species_edit', {'id': speciesItem.id}) }}'">
-                                    ✏️ Éditer
+                                    {{ 'common.edit'|trans }}
                                 </button>
                                 <button class="btn btn-sm btn-danger" onclick="confirmDeleteSpecies({{ speciesItem.id }}, '{{ speciesItem.name }}')">
                                     🗑️
@@ -190,7 +191,7 @@
             <!-- View Full Admin -->
             <div class="admin-section">
                 <button class="btn btn-secondary btn-block" onclick="window.location.href='{{ path('admin_species_management') }}'">
-                    📊 Accéder à la Gestion Complète
+                    {{ 'beings.index.admin.full_management'|trans }}
                 </button>
             </div>
         </div>
@@ -215,7 +216,7 @@ function editSpecies(speciesId) {
 }
 
 function confirmDeleteSpecies(speciesId, speciesName) {
-    if (confirm(`Êtes-vous sûr de vouloir supprimer l'espèce "${speciesName}" ? Cela supprimera également toutes les races et personnages associés.`)) {
+    if (confirm(`{{ 'beings.index.admin.confirm_delete_species'|trans({'%name%': '__NAME__'}) }}`.replace('__NAME__', speciesName))) {
         // Create a form and submit it for POST request
         const form = document.createElement('form');
         form.method = 'POST';
@@ -231,7 +232,7 @@ function addRaceToSpecies(speciesId) {
 }
 
 function confirmDeleteRace(raceId, raceName) {
-    if (confirm(`Êtes-vous sûr de vouloir supprimer la race "${raceName}" ? Cela supprimera également tous les personnages associés.`)) {
+    if (confirm(`{{ 'beings.index.admin.confirm_delete_race'|trans({'%name%': '__NAME__'}) }}`.replace('__NAME__', raceName))) {
         // Create a form and submit it for POST request
         const form = document.createElement('form');
         form.method = 'POST';

@@ -27,3 +27,264 @@ header:
   impersonation:
     you_are_impersonating: 'Vous usurpez actuellement'
     exit: "Quitter l'usurpation"
+
+common:
+  cancel: 'Annuler'
+  add: 'Ajouter'
+  back: 'Retour'
+  search: 'Rechercher'
+  reset: 'Réinitialiser'
+  previous: '« Précédent'
+  next: 'Suivant »'
+  edit: '✏️ Éditer'
+  not_set: 'Non défini'
+
+home:
+  welcome:
+    title: 'Bienvenue dans les Chronicles'
+    description: "Plongez dans l'univers des <strong>Chronicles</strong>, un système de gestion d'univers fictif qui vous permet de créer et organiser vos espèces, races et personnages fantastiques."
+  stats:
+    species: 'Espèces'
+    races: 'Races'
+    characters: 'Personnages'
+    avg_age: 'Âge moyen'
+  recent:
+    title: 'Personnages récents'
+  features:
+    title: 'Fonctionnalités'
+    species: '<strong>Espèces</strong> : Consultez les différentes espèces avec leurs descriptions'
+    races: '<strong>Races</strong> : Découvrez les races associées à chaque espèce'
+    characters: '<strong>Personnages</strong> : Explorez les personnages de cet univers'
+    dimensions: "<strong>Dimensions</strong> : Naviguez dans les différents plans d'existence"
+  auth:
+    prompt:
+      prefix: ''
+      login: 'Connectez-vous'
+      middle: ' pour accéder à toutes les fonctionnalités ou '
+      register: 'créez un compte'
+      suffix: " pour rejoindre l'aventure !"
+    pending: "Votre compte est en attente d'activation. Contactez un administrateur pour obtenir des permissions."
+  nav:
+    explore_universe: "Explorer l'univers"
+    beings:
+      title: 'Êtres vivants'
+      description: 'Découvrez les espèces et races qui peuplent cet univers'
+      stats: '%species% espèces • %races% races'
+    characters:
+      title: 'Personnages'
+      description: 'Explorez les héros, vilains et personnages de cette saga'
+      stats: '%count% personnages créés'
+    dimensions:
+      title: 'Dimensions'
+      description: "Naviguez dans les différents plans d'existence"
+      status: 'Bientôt disponible'
+    ideas:
+      title: 'Idées & Concepts'
+      description: 'Explorez les idées et concepts en développement'
+      status: 'En préparation'
+    my_space: 'Mon espace'
+    profile:
+      title: 'Mon profil'
+      description: 'Gérez vos informations personnelles et préférences'
+      logged_as: 'Connecté en tant que'
+    admin:
+      title: 'Administration'
+      description: 'Gérez les utilisateurs, espèces et contenu du site'
+      status: 'Accès administrateur'
+
+world_events:
+  title: 'Événements mondiaux'
+  timeline_title: 'Chronologie des événements'
+  empty: 'Aucun événement enregistré.'
+  zoom_reset: 'Réinitialiser'
+  list_title: 'Liste des événements'
+  start: 'Début'
+  end: 'Fin'
+  ongoing: 'En cours'
+  error:
+    missing_start: 'Événement "%event%" : Date de début manquante'
+    missing_end: 'Événement "%event%" : Date de fin manquante'
+
+map:
+  index:
+    title: '🗺️ Carte interactive - The Rift Chronicles'
+    help:
+      title: '🗺️ Bienvenue sur la Carte Interactive des Mondes Oubliés !'
+      description: "Explorez les vastes terres et découvrez les lieux, cités, donjons et autres points d'intérêt de ce royaume mystique."
+      how_to: 'Comment explorer'
+      how_to_text: 'Survolez les points colorés pour découvrir des informations sur chaque lieu.'
+    hero:
+      title: '🗺️ Carte Interactive des Mondes Oubliés'
+      description: "Explorez les vastes terres des Mondes Oubliés. Survolez les points d'intérêt pour découvrir les lieux, cités, donjons et autres endroits importants de ce royaume mystique."
+    selector:
+      title: '🗺️ Choisir une carte'
+      layer: 'Couche de carte'
+      none: 'Aucune carte disponible'
+    legend:
+      title: '🔍 Comment explorer :'
+      hover: '🖱️ <strong>Survolez</strong> les points pour voir les détails du lieu'
+      click: '🖱️ <strong>Cliquez</strong> sur un point pour voir plus de détails'
+      cities: '🏰 <strong>Cités :</strong> Grandes villes et capitales'
+      dungeons: '⚔️ <strong>Donjons :</strong> Lieux dangereux pleins de trésors'
+      temples: '🏛️ <strong>Temples :</strong> Lieux sacrés et mystiques'
+      places: "📍 <strong>Lieux :</strong> Autres points d'intérêt"
+    admin_tools: 'Outils administrateur'
+    manage_maps: '🔧 Gérer les cartes'
+
+ideas:
+  index:
+    title: 'Gestion des idées de l’univers'
+    hero:
+      title: '🌟 Gestion des idées de l’univers'
+      subtitle: 'Hub centralisé pour tous vos concepts, lore et idées créatives de fantasy'
+    stats:
+      total: 'Idées totales'
+      canon: 'Idées canon'
+      developing: 'En développement'
+      categories: 'Catégories'
+    filters:
+      search_label: 'Rechercher des idées'
+      search_placeholder: 'Rechercher dans les titres, contenus, tags...'
+      category: 'Catégorie'
+      all_categories: 'Toutes les catégories'
+      certainty: 'Niveau de certitude'
+      all_levels: 'Tous les niveaux'
+      status: 'Statut'
+      all_status: 'Tous les statuts'
+      apply: '🔍 Filtrer'
+    actions:
+      add: '➕ Ajouter une idée'
+      quick_add: '✨ Ajout rapide'
+      bulk_import: '📥 Import en lot'
+      export: '📤 Exporter les idées'
+      manage_categories: '🏷️ Gérer les catégories'
+    empty: 'Aucune idée trouvée. Commencez à ajouter vos concepts créatifs !'
+    empty_cta: 'Créer votre première idée'
+    pagination:
+      page_of: 'Page %page% sur %total%'
+      first: '⟪ Première'
+      previous: '⟨ Précédente'
+      next: 'Suivante ⟩'
+      last: 'Dernière ⟫'
+  quick_add:
+    title: '✨ Ajout rapide d’idée'
+    title_label: 'Titre'
+    content_label: 'Contenu'
+    category: 'Catégorie'
+    other: 'Autre'
+    certainty: 'Certitude'
+    tags: 'Tags (séparés par des virgules)'
+    tags_placeholder: 'tag1, tag2, tag3'
+    submit: '✨ Ajouter l’idée'
+  bulk:
+    title: '📥 Import en lot d’idées'
+    instructions_title: "Instructions du format d'import :"
+    instructions_text: 'Saisissez vos idées au format texte ci-dessous. Chaque idée doit être séparée par "---" sur une ligne dédiée.'
+    text_label: 'Texte des idées (utiliser le format ci-dessus)'
+    default_category: 'Catégorie par défaut'
+    default_certainty: 'Certitude par défaut'
+    submit: '🚀 Importer les idées'
+  category:
+    title: '🏷️ Gestion des catégories'
+    add_label: 'Ajouter une nouvelle catégorie :'
+    add_placeholder: 'Entrez le nom de la nouvelle catégorie...'
+    existing: 'Catégories existantes :'
+  modal:
+    create_title: '➕ Créer une nouvelle idée'
+    edit_title: '✏️ Modifier l’idée'
+    loading_form: 'Chargement du formulaire...'
+    error_load_status: 'Impossible de charger le formulaire (Statut: '
+    error_load: 'Impossible de charger le formulaire'
+  values:
+    certainty:
+      idea: 'Idée'
+      not_sure: 'Pas sûr'
+      developing: 'En développement'
+      established: 'Établi'
+      canon: 'Canon'
+    status:
+      draft: 'Brouillon'
+      need_correction: 'À corriger'
+      in_progress: 'En cours'
+      review: 'Relecture'
+      finalized: 'Finalisé'
+      archived: 'Archivé'
+
+beings:
+  index:
+    title: 'Espèces et Créatures'
+    subtitle: 'Explorez les diverses espèces et races qui habitent les Mondes Oubliés'
+    search_placeholder: 'Rechercher des espèces, races ou contenus...'
+    all_species: 'Toutes les Espèces'
+    search: 'Rechercher'
+    clear: 'Effacer'
+    manage_species: 'Gérer les Espèces'
+    results_for: 'Résultats pour "<strong>%search%</strong>"'
+    results_in: 'dans'
+    showing: 'Affichage'
+    species_label: "l'espèce"
+    results_count: '%count% espèce(s) trouvée(s)'
+    no_species: 'Aucune espèce trouvée.'
+    add_species: 'Ajouter une Nouvelle Espèce'
+    admin:
+      modal_title: '⚙️ Gestion des Espèces & Races'
+      create_species: '➕ Créer une Espèce'
+      create_race: '➕ Créer une Race'
+      existing_species: 'Espèces Existantes'
+      full_management: '📊 Accéder à la Gestion Complète'
+      confirm_delete_species: "Êtes-vous sûr de vouloir supprimer l'espèce \"%name%\" ? Cela supprimera également toutes les races et personnages associés."
+      confirm_delete_race: 'Êtes-vous sûr de vouloir supprimer la race "%name%" ? Cela supprimera également tous les personnages associés.'
+
+characters:
+  index:
+    title: 'Personnages - The Rift Chronicles'
+    heading: 'Personnages'
+    subtitle: 'Explorez les personnages, regroupés par espèce et par race.'
+    manage: 'Gérer les Personnages'
+    search_label: 'Rechercher un personnage'
+    search_placeholder: 'Nom du personnage...'
+    filter_species: 'Filtrer par espèce'
+    all_species: 'Toutes les espèces'
+    empty_title: 'Aucun personnage trouvé'
+    empty_search: 'Aucun personnage ne correspond à votre recherche "%search%".'
+    empty_species: "Aucun personnage trouvé pour l'espèce sélectionnée."
+    empty_default: "Il n'y a actuellement aucun personnage dans la base de données."
+    create_first: 'Créer le premier personnage'
+    no_race: 'Sans race'
+
+security:
+  login:
+    title: 'Connexion'
+    page_title: 'Connexion à Chronicles'
+    error: 'Erreur'
+    logged_as: 'Vous êtes connecté en tant que'
+    username_or_email: "Email ou nom d'utilisateur"
+    password: 'Mot de passe'
+    remember_me: 'Se souvenir de moi'
+    no_account: "Pas encore de compte ? S'inscrire"
+  profile:
+    title: 'Mon profil'
+    page_title: 'Profil utilisateur'
+    personal_info: 'Informations personnelles'
+    username: "Nom d'utilisateur"
+    email: 'Adresse email'
+    first_name: 'Prénom'
+    last_name: 'Nom de famille'
+    roles_permissions: 'Rôles et permissions'
+    no_role: 'Aucun rôle assigné'
+    account_info: 'Informations du compte'
+    account_status: 'Statut du compte'
+    active: 'Actif'
+    inactive: 'Inactif'
+    member_since: 'Membre depuis'
+    unknown_date: 'Date inconnue'
+    last_login: 'Dernière connexion'
+    never_logged: 'Jamais connecté'
+    account_actions: 'Actions du compte'
+    back_home: "Retour à l'accueil"
+    role:
+      super_admin: '🔥 Super Administrateur'
+      admin: '⚡ Administrateur'
+      moderator: '🛡️ Modérateur'
+      user: '👤 Utilisateur'
+      new_member: '🆕 Nouveau membre'

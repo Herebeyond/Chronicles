@@ -383,6 +383,7 @@ World map viewer with clickable points of interest and admin editing functionali
 - Added a header locale switcher (`FR` / `EN`) available site-wide in the main layout.
 - Locale changes are persisted in session via `LocaleSubscriber` and `LocaleController` (`/locale/{locale}` route).
 - Symfony translator is enabled with project translation files under `translations/`.
+- When adding, editing, or removing any fixed UI text in templates/controllers/forms, update translation files (`translations/messages.*.yaml`) in the same change.
 
 ### Architecture
 - Implemented with a **provider-based search system** for future extension:

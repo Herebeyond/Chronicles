@@ -1,12 +1,13 @@
 {% extends 'base.html.twig' %}
+{% trans_default_domain 'messages' %}
 
-{% block title %}Universe Ideas Management{% endblock %}
+{% block title %}{{ 'ideas.index.title'|trans }}{% endblock %}
 
 {% block body %}
 <div class="ideas-container">
     <div class="ideas-header">
-        <h1>🌟 Universe Ideas Management</h1>
-        <p>Centralized hub for all your fantasy universe concepts, lore, and creative ideas</p>
+        <h1>{{ 'ideas.index.hero.title'|trans }}</h1>
+        <p>{{ 'ideas.index.hero.subtitle'|trans }}</p>
     </div>
 
     <!-- Statistics Section -->
@@ -14,19 +15,19 @@
         <div class="stats-grid">
             <div class="stat-item">
                 <h3>{{ stats.total }}</h3>
-                <p>Total Ideas</p>
+                <p>{{ 'ideas.index.stats.total'|trans }}</p>
             </div>
             <div class="stat-item">
                 <h3>{{ stats.canon }}</h3>
-                <p>Canon Ideas</p>
+                <p>{{ 'ideas.index.stats.canon'|trans }}</p>
             </div>
             <div class="stat-item">
                 <h3>{{ stats.developing }}</h3>
-                <p>In Development</p>
+                <p>{{ 'ideas.index.stats.developing'|trans }}</p>
             </div>
             <div class="stat-item">
                 <h3>{{ stats.categories }}</h3>
-                <p>Categories</p>
+                <p>{{ 'ideas.index.stats.categories'|trans }}</p>
             </div>
         </div>
     </div>
@@ -35,15 +36,15 @@
     <div class="ideas-controls">
         <form method="get" action="{{ path('ideas_index') }}" id="filtersForm">
             <div class="control-group">
-                <label for="searchInput">Search Ideas</label>
+                <label for="searchInput">{{ 'ideas.index.filters.search_label'|trans }}</label>
                 <input type="text" id="searchInput" name="search" value="{{ filters.search }}" 
-                       placeholder="Search titles, content, tags...">
+                       placeholder="{{ 'ideas.index.filters.search_placeholder'|trans }}">
             </div>
             
             <div class="control-group">
-                <label for="categoryFilter">Category</label>
+                <label for="categoryFilter">{{ 'ideas.index.filters.category'|trans }}</label>
                 <select id="categoryFilter" name="category">
-                    <option value="">All Categories</option>
+                    <option value="">{{ 'ideas.index.filters.all_categories'|trans }}</option>
                     {% for category in categories %}
                         <option value="{{ category.name }}" {% if filters.category == category.name %}selected{% endif %}>
                             {{ category.name|replace({'_': ' '}) }}
@@ -53,42 +54,42 @@
             </div>
             
             <div class="control-group">
-                <label for="certaintyFilter">Certainty Level</label>
+                <label for="certaintyFilter">{{ 'ideas.index.filters.certainty'|trans }}</label>
                 <select id="certaintyFilter" name="certainty">
-                    <option value="">All Levels</option>
-                    <option value="Idea" {% if filters.certainty == 'Idea' %}selected{% endif %}>Idea</option>
-                    <option value="Not_Sure" {% if filters.certainty == 'Not_Sure' %}selected{% endif %}>Not Sure</option>
-                    <option value="Developing" {% if filters.certainty == 'Developing' %}selected{% endif %}>Developing</option>
-                    <option value="Established" {% if filters.certainty == 'Established' %}selected{% endif %}>Established</option>
-                    <option value="Canon" {% if filters.certainty == 'Canon' %}selected{% endif %}>Canon</option>
+                    <option value="">{{ 'ideas.index.filters.all_levels'|trans }}</option>
+                    <option value="Idea" {% if filters.certainty == 'Idea' %}selected{% endif %}>{{ 'ideas.values.certainty.idea'|trans }}</option>
+                    <option value="Not_Sure" {% if filters.certainty == 'Not_Sure' %}selected{% endif %}>{{ 'ideas.values.certainty.not_sure'|trans }}</option>
+                    <option value="Developing" {% if filters.certainty == 'Developing' %}selected{% endif %}>{{ 'ideas.values.certainty.developing'|trans }}</option>
+                    <option value="Established" {% if filters.certainty == 'Established' %}selected{% endif %}>{{ 'ideas.values.certainty.established'|trans }}</option>
+                    <option value="Canon" {% if filters.certainty == 'Canon' %}selected{% endif %}>{{ 'ideas.values.certainty.canon'|trans }}</option>
                 </select>
             </div>
             
             <div class="control-group">
-                <label for="statusFilter">Status</label>
+                <label for="statusFilter">{{ 'ideas.index.filters.status'|trans }}</label>
                 <select id="statusFilter" name="status">
-                    <option value="">All Status</option>
-                    <option value="Draft" {% if filters.status == 'Draft' %}selected{% endif %}>Draft</option>
-                    <option value="Need_Correction" {% if filters.status == 'Need_Correction' %}selected{% endif %}>Need Correction</option>
-                    <option value="In_Progress" {% if filters.status == 'In_Progress' %}selected{% endif %}>In Progress</option>
-                    <option value="Review" {% if filters.status == 'Review' %}selected{% endif %}>Review</option>
-                    <option value="Finalized" {% if filters.status == 'Finalized' %}selected{% endif %}>Finalized</option>
-                    <option value="Archived" {% if filters.status == 'Archived' %}selected{% endif %}>Archived</option>
+                    <option value="">{{ 'ideas.index.filters.all_status'|trans }}</option>
+                    <option value="Draft" {% if filters.status == 'Draft' %}selected{% endif %}>{{ 'ideas.values.status.draft'|trans }}</option>
+                    <option value="Need_Correction" {% if filters.status == 'Need_Correction' %}selected{% endif %}>{{ 'ideas.values.status.need_correction'|trans }}</option>
+                    <option value="In_Progress" {% if filters.status == 'In_Progress' %}selected{% endif %}>{{ 'ideas.values.status.in_progress'|trans }}</option>
+                    <option value="Review" {% if filters.status == 'Review' %}selected{% endif %}>{{ 'ideas.values.status.review'|trans }}</option>
+                    <option value="Finalized" {% if filters.status == 'Finalized' %}selected{% endif %}>{{ 'ideas.values.status.finalized'|trans }}</option>
+                    <option value="Archived" {% if filters.status == 'Archived' %}selected{% endif %}>{{ 'ideas.values.status.archived'|trans }}</option>
                 </select>
             </div>
             
             <div class="control-group">
                 <label>&nbsp;</label>
-                <button type="submit" class="btn-primary">🔍 Filter</button>
+                <button type="submit" class="btn-primary">{{ 'ideas.index.filters.apply'|trans }}</button>
             </div>
         </form>
 
         <div class="control-actions">
-            <button class="btn-primary" onclick="openIdeaFormModal()">➕ Add New Idea</button>
-            <button class="btn-primary" onclick="openQuickAddModal()">✨ Quick Add</button>
-            <button class="btn-primary" onclick="openBulkImportModal()">📥 Bulk Import</button>
-            <a href="{{ path('ideas_export') }}" class="btn-secondary">📤 Export Ideas</a>
-            <button class="btn-info" onclick="openCategoryManagerModal()">🏷️ Manage Categories</button>
+            <button class="btn-primary" onclick="openIdeaFormModal()">{{ 'ideas.index.actions.add'|trans }}</button>
+            <button class="btn-primary" onclick="openQuickAddModal()">{{ 'ideas.index.actions.quick_add'|trans }}</button>
+            <button class="btn-primary" onclick="openBulkImportModal()">{{ 'ideas.index.actions.bulk_import'|trans }}</button>
+            <a href="{{ path('ideas_export') }}" class="btn-secondary">{{ 'ideas.index.actions.export'|trans }}</a>
+            <button class="btn-info" onclick="openCategoryManagerModal()">{{ 'ideas.index.actions.manage_categories'|trans }}</button>
         </div>
     </div>
 
@@ -96,8 +97,8 @@
     <div class="ideas-grid">
         {% if ideas is empty %}
             <div class="no-ideas">
-                <p>No ideas found. Start adding your creative concepts!</p>
-                <a href="{{ path('ideas_create') }}" class="btn-primary">Create Your First Idea</a>
+                <p>{{ 'ideas.index.empty'|trans }}</p>
+                <a href="{{ path('ideas_create') }}" class="btn-primary">{{ 'ideas.index.empty_cta'|trans }}</a>
             </div>
         {% else %}
             {% for idea in ideas %}
@@ -111,15 +112,15 @@
         <div class="pagination-container">
             <div class="pagination-controls">
                 {% if currentPage > 1 %}
-                    <a href="{{ path('ideas_index', filters|merge({'page': 1})) }}" class="btn-secondary">⟪ First</a>
-                    <a href="{{ path('ideas_index', filters|merge({'page': currentPage - 1})) }}" class="btn-secondary">⟨ Previous</a>
+                    <a href="{{ path('ideas_index', filters|merge({'page': 1})) }}" class="btn-secondary">{{ 'ideas.index.pagination.first'|trans }}</a>
+                    <a href="{{ path('ideas_index', filters|merge({'page': currentPage - 1})) }}" class="btn-secondary">{{ 'ideas.index.pagination.previous'|trans }}</a>
                 {% endif %}
 
-                <span class="page-info">Page {{ currentPage }} of {{ totalPages }}</span>
+                <span class="page-info">{{ 'ideas.index.pagination.page_of'|trans({'%page%': currentPage, '%total%': totalPages}) }}</span>
 
                 {% if currentPage < totalPages %}
-                    <a href="{{ path('ideas_index', filters|merge({'page': currentPage + 1})) }}" class="btn-secondary">Next ⟩</a>
-                    <a href="{{ path('ideas_index', filters|merge({'page': totalPages})) }}" class="btn-secondary">Last ⟫</a>
+                    <a href="{{ path('ideas_index', filters|merge({'page': currentPage + 1})) }}" class="btn-secondary">{{ 'ideas.index.pagination.next'|trans }}</a>
+                    <a href="{{ path('ideas_index', filters|merge({'page': totalPages})) }}" class="btn-secondary">{{ 'ideas.index.pagination.last'|trans }}</a>
                 {% endif %}
             </div>
         </div>
@@ -130,24 +131,24 @@
 <div id="quickAddModal" class="modal" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeQuickAddModal()">&times;</span>
-        <h2>✨ Quick Add Idea</h2>
+        <h2>{{ 'ideas.quick_add.title'|trans }}</h2>
         
         <form id="quickAddForm" onsubmit="submitQuickAdd(event)">
             <div class="form-group">
-                <label for="quickTitle">Title *</label>
+                <label for="quickTitle">{{ 'ideas.quick_add.title_label'|trans }} *</label>
                 <input type="text" id="quickTitle" name="title" required class="form-input">
             </div>
             
             <div class="form-group">
-                <label for="quickContent">Content *</label>
+                <label for="quickContent">{{ 'ideas.quick_add.content_label'|trans }} *</label>
                 <textarea id="quickContent" name="content" required class="form-input" rows="5"></textarea>
             </div>
             
             <div class="form-row">
                 <div class="form-group">
-                    <label for="quickCategory">Category</label>
+                    <label for="quickCategory">{{ 'ideas.quick_add.category'|trans }}</label>
                     <select id="quickCategory" name="category" class="form-input">
-                        <option value="Other">Other</option>
+                        <option value="Other">{{ 'ideas.quick_add.other'|trans }}</option>
                         {% for category in categories %}
                             <option value="{{ category.name }}">{{ category.name|replace({'_': ' '}) }}</option>
                         {% endfor %}
@@ -155,7 +156,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="quickCertainty">Certainty</label>
+                    <label for="quickCertainty">{{ 'ideas.quick_add.certainty'|trans }}</label>
                     <select id="quickCertainty" name="certainty" class="form-input">
                         <option value="Idea">Idea</option>
                         <option value="Not_Sure">Not Sure</option>
@@ -167,13 +168,13 @@
             </div>
             
             <div class="form-group">
-                <label for="quickTags">Tags (comma separated)</label>
-                <input type="text" id="quickTags" name="tags" placeholder="tag1, tag2, tag3" class="form-input">
+                <label for="quickTags">{{ 'ideas.quick_add.tags'|trans }}</label>
+                <input type="text" id="quickTags" name="tags" placeholder="{{ 'ideas.quick_add.tags_placeholder'|trans }}" class="form-input">
             </div>
             
             <div class="form-actions">
-                <button type="button" class="btn-secondary" onclick="closeQuickAddModal()">Cancel</button>
-                <button type="submit" class="btn-primary">✨ Add Idea</button>
+                <button type="button" class="btn-secondary" onclick="closeQuickAddModal()">{{ 'common.cancel'|trans }}</button>
+                <button type="submit" class="btn-primary">{{ 'ideas.quick_add.submit'|trans }}</button>
             </div>
         </form>
     </div>
@@ -183,11 +184,11 @@
 <div id="ideaFormModal" class="modal" style="display: none;">
     <div class="modal-content modal-large">
         <span class="close" onclick="closeIdeaFormModal()">&times;</span>
-        <h2 id="ideaFormModalTitle">➕ Create New Idea</h2>
+        <h2 id="ideaFormModalTitle">{{ 'ideas.modal.create_title'|trans }}</h2>
         <div id="ideaFormContent">
             <!-- Form content will be loaded here via AJAX -->
             <div style="text-align: center; padding: 40px;">
-                <p>Loading form...</p>
+                <p>{{ 'ideas.modal.loading_form'|trans }}</p>
             </div>
         </div>
     </div>
@@ -197,11 +198,11 @@
 <div id="bulkImportModal" class="modal" style="display: none;">
     <div class="modal-content modal-large">
         <span class="close" onclick="closeBulkImportModal()">&times;</span>
-        <h2>📥 Bulk Import Ideas</h2>
+        <h2>{{ 'ideas.bulk.title'|trans }}</h2>
         
         <div class="import-instructions">
-            <h3>Import Format Instructions:</h3>
-            <p>Enter your ideas in the text format below. Each idea should be separated by "---" on its own line.</p>
+            <h3>{{ 'ideas.bulk.instructions_title'|trans }}</h3>
+            <p>{{ 'ideas.bulk.instructions_text'|trans }}</p>
             <div class="example-format">
                 <pre>Title: Magic Origin - Sleeping Demon
 Content: La magie viendrait du démon endormi qui, en rêvant, projette volontairement ou non ses rêves dans le monde réel.
@@ -217,15 +218,15 @@ Tags: dragons, evolution</pre>
         
         <form id="bulkImportForm" onsubmit="submitBulkImport(event)">
             <div class="form-group">
-                <label for="ideasText">Ideas Text (use format above) *</label>
+                <label for="ideasText">{{ 'ideas.bulk.text_label'|trans }} *</label>
                 <textarea id="ideasText" name="ideasText" required class="form-input" rows="12"></textarea>
             </div>
             
             <div class="form-row">
                 <div class="form-group">
-                    <label for="defaultCategory">Default Category</label>
+                    <label for="defaultCategory">{{ 'ideas.bulk.default_category'|trans }}</label>
                     <select id="defaultCategory" name="defaultCategory" class="form-input">
-                        <option value="Other">Other</option>
+                        <option value="Other">{{ 'ideas.quick_add.other'|trans }}</option>
                         {% for category in categories %}
                             <option value="{{ category.name }}">{{ category.name|replace({'_': ' '}) }}</option>
                         {% endfor %}
@@ -233,13 +234,13 @@ Tags: dragons, evolution</pre>
                 </div>
                 
                 <div class="form-group">
-                    <label for="defaultCertainty">Default Certainty</label>
+                    <label for="defaultCertainty">{{ 'ideas.bulk.default_certainty'|trans }}</label>
                     <select id="defaultCertainty" name="defaultCertainty" class="form-input">
-                        <option value="Idea">Idea</option>
-                        <option value="Not_Sure">Not Sure</option>
-                        <option value="Developing">Developing</option>
-                        <option value="Established">Established</option>
-                        <option value="Canon">Canon</option>
+                        <option value="Idea">{{ 'ideas.values.certainty.idea'|trans }}</option>
+                        <option value="Not_Sure">{{ 'ideas.values.certainty.not_sure'|trans }}</option>
+                        <option value="Developing">{{ 'ideas.values.certainty.developing'|trans }}</option>
+                        <option value="Established">{{ 'ideas.values.certainty.established'|trans }}</option>
+                        <option value="Canon">{{ 'ideas.values.certainty.canon'|trans }}</option>
                     </select>
                 </div>
             </div>
@@ -247,8 +248,8 @@ Tags: dragons, evolution</pre>
             <div id="importResults" style="display: none;"></div>
             
             <div class="form-actions">
-                <button type="button" class="btn-secondary" onclick="closeBulkImportModal()">Cancel</button>
-                <button type="submit" class="btn-primary">🚀 Import Ideas</button>
+                <button type="button" class="btn-secondary" onclick="closeBulkImportModal()">{{ 'common.cancel'|trans }}</button>
+                <button type="submit" class="btn-primary">{{ 'ideas.bulk.submit'|trans }}</button>
             </div>
         </form>
     </div>
@@ -258,19 +259,19 @@ Tags: dragons, evolution</pre>
 <div id="categoryManagerModal" class="modal" style="display: none;">
     <div class="modal-content">
         <span class="close" onclick="closeCategoryManagerModal()">&times;</span>
-        <h2>🏷️ Category Management</h2>
+        <h2>{{ 'ideas.category.title'|trans }}</h2>
         
         <div class="category-manager">
             <div class="form-group">
-                <label>Add New Category:</label>
+                <label>{{ 'ideas.category.add_label'|trans }}</label>
                 <div class="category-input-row">
-                    <input type="text" id="newCategoryInput" placeholder="Enter new category name..." class="form-input">
-                    <button class="btn-primary" onclick="addNewCategory()">Add</button>
+                    <input type="text" id="newCategoryInput" placeholder="{{ 'ideas.category.add_placeholder'|trans }}" class="form-input">
+                    <button class="btn-primary" onclick="addNewCategory()">{{ 'common.add'|trans }}</button>
                 </div>
             </div>
             
             <div class="form-group">
-                <label>Existing Categories:</label>
+                <label>{{ 'ideas.category.existing'|trans }}</label>
                 <div id="categoryList" class="category-list"></div>
             </div>
         </div>
@@ -285,10 +286,10 @@ async function openIdeaFormModal(ideaId = null) {
     const formContent = document.getElementById('ideaFormContent');
     
     // Update modal title
-    modalTitle.textContent = ideaId ? '✏️ Edit Idea' : '➕ Create New Idea';
+    modalTitle.textContent = ideaId ? '{{ 'ideas.modal.edit_title'|trans }}' : '{{ 'ideas.modal.create_title'|trans }}';
     
     // Show loading state
-    formContent.innerHTML = '<div style="text-align: center; padding: 40px;"><p>Loading form...</p></div>';
+    formContent.innerHTML = '<div style="text-align: center; padding: 40px;"><p>{{ 'ideas.modal.loading_form'|trans }}</p></div>';
     modal.style.display = 'block';
     
     // Load form via AJAX
@@ -302,7 +303,7 @@ async function openIdeaFormModal(ideaId = null) {
         });
         
         if (!response.ok) {
-            throw new Error('Failed to load form (Status: ' + response.status + ')');
+            throw new Error('{{ 'ideas.modal.error_load_status'|trans }}' + response.status + ')');
         }
         
         const html = await response.text();
@@ -318,7 +319,7 @@ async function openIdeaFormModal(ideaId = null) {
         }
     } catch (error) {
         console.error('Error loading form:', error);
-        formContent.innerHTML = '<div class="error">Failed to load form: ' + error.message + '</div>';
+        formContent.innerHTML = '<div class="error">{{ 'ideas.modal.error_load'|trans }}: ' + error.message + '</div>';
     }
 }
 
