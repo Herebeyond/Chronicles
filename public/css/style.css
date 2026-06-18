@@ -4151,7 +4151,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     padding: 30px 20px;
     background: rgba(0, 0, 0, 0.8);
     border-radius: 15px;
-    border: 2px solid #d4af37;
+    border: 1px solid #d4af37;
 }
 
 .beings-header h1 {
@@ -4199,7 +4199,7 @@ small, .small, .btn, .badge, .tag, code, pre,
 .species-card {
     position: relative;
     background: rgba(0, 0, 0, 0.85);
-    border: 2px solid #d4af37;
+    border: 1px solid #d4af37;
     border-radius: 15px;
     overflow: visible;
     transition: all 0.3s ease;
@@ -4226,7 +4226,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     height: 80px;
     border-radius: 50%;
     overflow: hidden;
-    border: 3px solid #d4af37;
+    border: 1px solid #d4af37;
     background: #1a1a1a;
 }
 
@@ -4313,7 +4313,7 @@ small, .small, .btn, .badge, .tag, code, pre,
 
 .races-overlay-content {
     background: rgba(0, 0, 0, 0.95);
-    border: 2px solid #d4af37;
+    border: 1px solid #d4af37;
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
@@ -4399,7 +4399,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     height: 50px;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid #d4af37;
+    border: 1px solid #d4af37;
     background: #1a1a1a;
 }
 
@@ -4426,7 +4426,7 @@ small, .small, .btn, .badge, .tag, code, pre,
     text-align: center;
     padding: 60px 20px;
     background: rgba(0, 0, 0, 0.8);
-    border: 2px dashed #d4af37;
+    border: 1px dashed #d4af37;
     border-radius: 15px;
     grid-column: 1 / -1;
 }
@@ -4456,7 +4456,7 @@ small, .small, .btn, .badge, .tag, code, pre,
 /* Pagination */
 .pagination {
     background: rgba(0, 0, 0, 0.8);
-    border: 2px solid #d4af37;
+    border: 1px solid #d4af37;
     border-radius: 15px;
     padding: 20px;
     margin-top: 30px;
