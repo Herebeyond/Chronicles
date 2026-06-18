@@ -89,14 +89,6 @@
                 </div>
                 {% endif %}
 
-                <!-- Species Actions -->
-                <div class="species-actions">
-                    {% if species.races is not empty %}
-                    <button class="btn-show-races" onclick="event.stopPropagation(); window.location.href='{{ path('beings_species', {'speciesId': species.id}) }}'">
-                        Races
-                    </button>
-                    {% endif %}
-                </div>
             </div>
         {% else %}
             <div class="no-results">

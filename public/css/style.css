@@ -2247,7 +2247,7 @@ input[type="checkbox"] {
 .search-input {
     flex: 2;
     padding: 12px 16px;
-    border: 2px solid #555555;
+    border: 1px solid #555555;
     border-radius: 8px;
     background-color: #333333;
     color: #ffffff;
@@ -2266,7 +2266,7 @@ input[type="checkbox"] {
 .filter-select {
     flex: 1;
     padding: 12px 16px;
-    border: 2px solid #555555;
+    border: 1px solid #555555;
     border-radius: 8px;
     background-color: #333333;
     color: #ffffff;
@@ -2452,7 +2452,7 @@ input[type="checkbox"] {
 }
 
 .species-description-box {
-    padding: 0 20px 15px 20px;
+    padding: 0 20px 16px 20px;
     border-top: none;
 }
 
@@ -2461,13 +2461,6 @@ input[type="checkbox"] {
     line-height: 1.6;
     margin: 15px 0 0 0;
     font-size: 0.95rem;
-}
-
-.species-actions {
-    display: flex;
-    gap: 12px;
-    padding: 15px 20px 20px 20px;
-    border-top: none;
 }
 
 .btn-view-details,
@@ -2568,12 +2561,6 @@ input[type="checkbox"] {
     color: #d3d9ff;
     line-height: 1.5;
     margin-top: 10px;
-}
-
-.species-actions {
-    justify-content: flex-end;
-    padding: 8px 18px 14px;
-    border-top: none;
 }
 
 .btn-show-races {
