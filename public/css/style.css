@@ -2510,8 +2510,8 @@ input[type="checkbox"] {
 }
 
 .species-image {
-    width: 90px;
-    height: 90px;
+    width: 200px;
+    height: 200px;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid #555555;
@@ -2649,8 +2649,8 @@ input[type="checkbox"] {
 }
 
 .species-image {
-    width: 112px;
-    height: 112px;
+    width: 200px;
+    height: 200px;
     border-width: 1px;
 }
 
@@ -4333,8 +4333,8 @@ small, .small, .btn, .badge, .tag, code, pre,
 
 .species-icon {
     flex-shrink: 0;
-    width: 80px;
-    height: 80px;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
     overflow: hidden;
     border: 1px solid #b38f2a;
