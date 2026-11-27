@@ -1,0 +1,22 @@
+<div id="interactive-map-container" class="interactive-map-container">
+    <img id="interactive-map-image"
+         src="{{ selectedMap and selectedMap.imageFile ? asset('images/maps/' ~ selectedMap.imageFile) : asset('images/maps/default-map.jpg') }}"
+         alt="{{ selectedMap ? selectedMap.name : 'map.index.selector.none'|trans }}">
+    <div id="interactive-map-overlay" class="interactive-map-overlay">
+        {% for point in points %}
+            <a class="map-point-of-interest"
+               href="{{ path('map_place_detail', {id: point.id}) }}"
+               aria-label="{{ point.name }}"
+               data-x="{{ point.xCoordinate }}" data-y="{{ point.yCoordinate }}"
+               data-color="{{ point.type ? point.type.color : '#ff4444' }}">
+                <span class="map-poi-tooltip" role="tooltip">
+                    <strong>{{ point.name }}</strong><br>
+                    {{ 'map.point_type'|trans }}: {{ point.type ? point.type.name : 'map.place'|trans }}
+                    {% if point.description %}
+                        <span class="tooltip-description">{{ point.description|slice(0, 150) }}{% if point.description|length > 150 %}...{% endif %}</span>
+                    {% endif %}
+                </span>
+            </a>
+        {% endfor %}
+    </div>
+</div>

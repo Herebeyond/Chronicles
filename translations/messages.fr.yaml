@@ -106,6 +106,37 @@ world_events:
     missing_end: 'Événement "%event%" : Date de fin manquante'
 
 map:
+  point_count: "%count% point(s) d'intérêt"
+  point_type: 'Type'
+  place: 'Lieu'
+  type_legend: '🔍 Légende des types'
+  edit_points: '📍 Placer les lieux'
+  settings: '⚙️ Image et paramètres'
+  editor:
+    title: '📍 Placement des lieux - %name%'
+    back: '← Gestion des cartes'
+    view: '👁️ Voir la carte'
+    manage_types: '🏷️ Gérer les types'
+    add_point: "Ajouter un point d'intérêt"
+    name: 'Nom du lieu'
+    name_placeholder: 'Ex. : Citadelle des Elfes'
+    description: 'Description'
+    description_placeholder: 'Description du lieu...'
+    select_type: 'Sélectionner un type...'
+    add_mode: 'Mode Ajout'
+    move_mode: 'Mode Déplacement'
+    active: 'Actif'
+    inactive: 'Inactif'
+    save: '💾 Sauvegarder'
+    clear: '🗑️ Tout supprimer'
+    help: "Aide à l'édition"
+    zoom_controls: 'Zoom de la carte'
+    zoom_in: 'Agrandir la carte'
+    zoom_out: 'Réduire la carte'
+    zoom_reset: 'Vue entière'
+    zoom_map: 'Carte zoomable : utilisez +, - ou 0 pour revenir à la vue entière'
+    zoom_hint: "Molette ou boutons pour zoomer. Faites glisser le fond pour explorer (hors Mode Ajout). Le coin inférieur droit permet de redimensionner le cadre."
+    instructions: "Renseignez le nom et le type, activez le Mode Ajout puis cliquez sur la carte. En Mode Déplacement, faites glisser les points. Hors de ces modes, cliquez sur un point pour le modifier. Échap désactive les modes. Sauvegardez pour conserver vos changements."
   index:
     title: '🗺️ Carte interactive - The Rift Chronicles'
     help:

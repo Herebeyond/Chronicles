@@ -1,0 +1,14 @@
+<div class="map-selector-section">
+    <label for="map-selector">{{ 'map.index.selector.layer'|trans }}:</label>
+    <select id="map-selector" class="map-select">
+        {% for mapData in maps %}
+            {% set m = mapData[0] is defined ? mapData[0] : mapData %}
+            {% set pointCount = mapData.pointCount is defined ? mapData.pointCount : m.interestPoints|length %}
+            <option value="{{ path('map_view', {id: m.id}) }}" {% if selectedMap and m.id == selectedMap.id %}selected{% endif %}>
+                {{ m.name }} ({{ 'map.point_count'|trans({'%count%': pointCount}) }})
+            </option>
+        {% else %}
+            <option value="">{{ 'map.index.selector.none'|trans }}</option>
+        {% endfor %}
+    </select>
+</div>

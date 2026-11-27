@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}🗺️ Gestion des Cartes - Administration{% endblock %}
+{% block content_class %}map-workspace{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/map.css') }}">
@@ -64,10 +65,10 @@
                             </div>
                             <div class="card-actions">
                                 <a href="{{ path('admin_maps_editor', {id: map.id}) }}" class="btn btn-small btn-primary">
-                                    🖊️ Éditeur
+                                    {{ 'map.edit_points'|trans }}
                                 </a>
                                 <a href="{{ path('admin_maps_edit', {id: map.id}) }}" class="btn btn-small btn-secondary">
-                                    ⚙️ Modifier
+                                    {{ 'map.settings'|trans }}
                                 </a>
                                 <form action="{{ path('admin_maps_delete', {id: map.id}) }}" method="post" class="inline-form" 
                                       onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette carte ? Tous les points d\'intérêt associés seront également supprimés.');">
@@ -171,21 +172,6 @@
 {% endblock %}
 
 {% block javascripts %}
-<script>
-    // Section navigation
-    document.querySelectorAll('.admin-nav-item').forEach(item => {
-        item.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // Update active nav item
-            document.querySelectorAll('.admin-nav-item').forEach(nav => nav.classList.remove('active'));
-            this.classList.add('active');
-            
-            // Show corresponding section
-            const sectionId = this.dataset.section + '-section';
-            document.querySelectorAll('.admin-section').forEach(section => section.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-        });
-    });
-</script>
+    {{ parent() }}
+    <script src="{{ asset('js/map-management.js') }}"></script>
 {% endblock %}

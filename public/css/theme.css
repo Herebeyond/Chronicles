@@ -31,6 +31,10 @@
     --color-danger-dark:  #c0392b;
     --color-info:         #00d4ff;
     --color-purple:       #9b59b6;
+    --color-fantasy-gold:  #d4af37;
+    --color-fantasy-text:  #f4cf47;
+    --color-panel-dark:   rgba(0, 0, 0, 0.8);
+    --color-border-gold:  rgba(212, 175, 55, 0.3);
 
     /* Semantic accents (admin) */
     --color-accent-species:    #3498db;

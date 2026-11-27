@@ -19,13 +19,15 @@ Chronicles is a Symfony web application for managing fictional characters, speci
 - English language UI and content
 - Fantasy/medieval theme with rich character lore
 - Hierarchical data model: Species → Races → Characters
+- Planned Bestiary replaces the vague Beings page and uses overlapping Fauna, Flora, Lithota, and Divinities facets; one entry may belong to multiple facets
 - Nullable-first approach for optional attributes
 
 **Important:** 
 - All development work should be done in the Chronicles Symfony project and using symfony best practices.
 - When modifying/adding/deleting features, always update this instruction file to document the changes for future reference.
 - When modifying/adding/deleting features, always finish by running the command `docker compose exec php php bin/console cache:clear` to ensure the cache is up to date.
-- if a change is expected for a later date, add a TODO comment to find it again later, or if it doesn't fit in a specific file, add it in the file TODO.txt in the project root.
+- If a change is expected for a later date, add a TODO comment to find it again later, or add it to the project-root `TODO.md` when it does not fit in a specific file.
+- Keep `docs/PROJECT_AUDIT_FINDINGS.md` and `docs/PROJECT_REMEDIATION_SPEC.md` current as living project documents. Update both in the same task when implementation, confirmed product policy, scope, routes, architecture, or deployment behavior changes. Mark resolved findings and revise stale evidence/specifications rather than leaving contradictory guidance.
 
 **🚨 CRITICAL: JavaScript & Template Rules 🚨**
 
@@ -203,7 +205,7 @@ Seeds database with realistic sample data:
 - **Avatar System**: `public/images/user_icon/`, JPG/PNG/GIF/WebP (max 2MB)
 
 ### Key Routes
-- `/register` - Public registration (role-less by default)
+- `/register` - Public registration; assign the persisted `ROLE_USER` role automatically through the Role entity association
 - `/login` - Email or username authentication
 - `/admin/users` - Admin user management (ROLE_ADMIN)
 - `/profile` - User profile and settings
@@ -211,6 +213,8 @@ Seeds database with realistic sample data:
 ## Ideas Management System
 
 World-building idea tracker with hierarchical organization, categorization, and bulk operations.
+
+**Access and future traceability policy:** Ideas are admin-only; enforce `ROLE_ADMIN` on every Ideas route, including read/list/export endpoints. Future traceability records creator and final editor. Admins may finally edit/remove only their own Ideas; other admins may propose additions or revisions, which must not change canonical content until the original creator approves. Proposal visibility and handling unavailable creators remain open decisions tracked in `TODO.md`.
 
 ### Key Features
 - CRUD operations, parent-child hierarchies, advanced filtering, bulk import/export
@@ -340,6 +344,20 @@ World map viewer with clickable points of interest and admin editing functionali
   - Admin dashboard now includes a dedicated **Cartes & Lieux** module with shortcuts to map dashboard, create map, create type, create point, and public map view.
   - Global navigation and connected-user dropdown include **Gestion Cartes** linking to `/admin/maps`.
 - If map options seem missing, first check access through `/admin/maps` and then clear cache (`docker compose exec php php bin/console cache:clear`).
+
+### Map Usability Corrections (November 2026)
+- Public map layers navigate to server-rendered `/map/{id}` pages. Points are rendered by Twig, without duplicate initialization or types/points fetches; browser history restores the correct selector value.
+- `public/js/map-tooltips.js` is shared by viewing and editing. Tooltips are temporarily attached to `body`, positioned inside the viewport below the sticky masthead, and repositioned on scroll to avoid ancestor clipping.
+- Map pages opt into the `content_class` block with `map-workspace`, removing redundant outer panels and allowing a wider workspace.
+- The shared masthead stays visible on scroll, including the impersonation banner. Header dimensions and non-homepage margins are reduced; narrow screens use a compact grid.
+- Map management uses scoped dark panels and stationary cards. Actions distinguish **Place locations** (point editor) from **Image and settings** (map form).
+- The point editor uses controls on the left and a full-proportion map on the right above 900px; smaller screens stack them. Description fields remain vertically resizable.
+- The editor back link shares the title row; layer selection sits below its label in the left controls. The map starts immediately below the heading and zoom toolbar.
+- `public/js/map-zoom.js` fits the editor image into a vertically resizable viewport, supports 50%-400% wheel/button/keyboard zoom and pointer panning outside Add mode. Image and points share one transformed stage; clipping hides out-of-frame points, and add/move coordinates use the transformed overlay rectangle. Point dragging supports mouse and touch.
+- Persisted points initialize from server-provided data even when the editor script loads after DOM readiness. The Symfony `map_editor` asset package versions editor CSS/JS; bump its stable version in `config/packages/framework.yaml` when these assets change to prevent stale-script/template mismatches.
+- Floating map help and the redundant available-types list are removed. Editor help uses native `details`; **Manage types** opens `/admin/maps#types-section`, which selects that section on load.
+- Editor configuration is escaped JSON in data attributes, not inline scripts. Map viewing, management navigation, and tooltip behavior use external JavaScript.
+- Focused browser-independent regressions: `node --test tests\map-ui.test.cjs`. No database writes are needed for these tests.
 
 ## Navigation Hub System (June 2026)
 

@@ -35,6 +35,7 @@ class MapController extends AbstractController
         return $this->render('map/index.html.twig', [
             'maps' => $maps,
             'defaultMap' => $defaultMap,
+            'points' => $defaultMap ? $this->interestPointRepository->findByMap($defaultMap) : [],
         ]);
     }
 

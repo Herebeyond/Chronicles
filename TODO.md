@@ -20,9 +20,19 @@
 - [x] Add login rate limiting / brute-force protection in `security.yaml`
 - [x] Add missing security headers (CSP, X-Frame-Options, etc.)
 - [x] Enforce `isActive` account checks during login
+- [ ] Assign the persisted `ROLE_USER` role automatically to new registrations through the Role association (not the compatibility no-op `setRoles()`)
+- [ ] Restrict all Ideas routes and data, including list/export and every mutation, to `ROLE_ADMIN`
+- [ ] Add CSRF validation to custom Ideas writes: delete, duplicate, quick-add, bulk import, and category add/delete
 
-### Beings / Characters UX Rework
-- [ ] Rework Beings and Characters pages together (shared structure, shared UX issues)
+### Bestiary / Characters UX Rework
+- [ ] Replace the vague Beings page and user-facing labels with Bestiary terminology
+- [ ] Rework Bestiary and Characters pages together (shared structure, shared UX issues)
+- [ ] Define overlapping Bestiary facets: Fauna, Flora, Lithota, Divinities; one entry may have multiple facets (e.g. an Ent is Fauna and Flora)
+- [ ] Decide whether facets belong to Species, Races, or a new Bestiary entry model before designing database changes
+- [ ] Decide whether selecting multiple facets matches any selected facet or all selected facets
+- [ ] Add multi-facet assignment and filtering to public Bestiary browsing and admin management
+- [ ] Preserve existing Species/Race records and detail links; redirect `/beings` compatibly if the canonical URL changes
+- [ ] Update translations, navigation cards, links, and search-provider labels to Bestiary terminology
 - [ ] Remove redundant `Voir les details` button (card click already opens details)
 - [ ] Improve race count label grammar (`race` vs `races`)
 - [ ] Reduce Beings page visual clutter and improve scan flow
@@ -121,6 +131,7 @@
 
 ### Review Items
 - [ ] Verify whether `templates/admin/characters.html.twig` still needs modal logic
+- [ ] Keep character CRUD identified as WIP and low priority; remove or disable placeholder controls that imply persistence
 - [ ] Decide whether beings display smooth-scroll script should stay or be removed
 
 ### Template Wiring After Migration
@@ -152,6 +163,7 @@
 - [ ] Add ngrok setup/documentation
 - [ ] Decide if MySQL port `3307` should remain exposed in production
 - [ ] Resolve phpMyAdmin docs/config mismatch (documented but not configured)
+- [ ] Investigate the purpose and actual usage of `/admin/species` before redirecting/removing it; preserve compatibility until its remaining links and need are understood
 
 ---
 
@@ -175,7 +187,12 @@
 - [ ] Character relationship mapping (family/alliance/rivalry)
 - [ ] Interactive map links for characters/events
 - [ ] Character lifetime overlays on world-events timeline
-- [ ] Entity version history/changelog
+- [ ] Add Idea traceability: creator, final editor, timestamps, and version history
+- [ ] Add admin-only proposed Idea additions/revisions; proposals cannot change canon before approval by the original creator
+- [ ] Decide whether pending Idea proposals are visible only to the original creator or to all admins
+- [ ] Decide how to resolve proposals if the original creator is unavailable or their account is removed/deactivated
+- [ ] Define the Idea ownership transfer policy before enabling admins to edit/remove only their own Ideas
+- [ ] Add general entity version history/changelog
 - [ ] Character sheet PDF export
 - [ ] JSON import/export
 - [ ] Cross-entity tagging/labels

@@ -4,25 +4,25 @@
 
 /* ===== Map Page Container ===== */
 .map-page-container {
-    max-width: 1400px;
+    max-width: var(--layout-max-width);
     margin: 0 auto;
-    padding: 20px;
+    padding: 0;
 }
 
 .map-view-container,
 .map-admin-container,
 .map-editor-container {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
-    padding: 30px;
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: var(--color-panel-dark);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-gold);
 }
 
 .map-view-title,
 .map-admin-title {
     color: #d4af37;
     font-size: 2em;
-    margin-bottom: 15px;
+    margin: 0 0 var(--space-3);
     text-align: center;
     font-family: 'Cinzel', serif;
 }
@@ -30,23 +30,23 @@
 .map-view-description {
     color: #f4cf47;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: var(--space-4);
     font-size: 1.1em;
     line-height: 1.6;
 }
 
 /* ===== Map Selector ===== */
 .map-selector-section {
-    margin-bottom: 30px;
-    padding: 20px;
-    background: rgba(34, 32, 136, 0.1);
-    border-radius: 8px;
-    border: 1px solid rgba(34, 32, 136, 0.3);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    color: var(--color-fantasy-text);
 }
 
 .map-selector-section.admin-style {
-    background: rgba(212, 175, 55, 0.1);
-    border-color: rgba(212, 175, 55, 0.3);
+    background: transparent;
 }
 
 .map-selector-section h3 {
@@ -69,10 +69,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
 }
 
 .map-selector-group label {
-    color: #222088;
+    color: var(--color-fantasy-text);
     white-space: nowrap;
     font-weight: bold;
 }
@@ -82,12 +84,14 @@
 }
 
 .map-select {
-    padding: 8px 12px;
-    background: white;
-    border: 2px solid #222088;
-    border-radius: 4px;
-    color: #222088;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface-dark);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-invert);
     min-width: 200px;
+    max-width: 100%;
+    box-sizing: border-box;
     font-size: 1em;
 }
 
@@ -126,7 +130,6 @@
     width: 100%;
     height: auto;
     display: block;
-    min-height: 400px;
     object-fit: contain;
 }
 
@@ -177,46 +180,31 @@
 
 /* ===== Point Tooltip ===== */
 .map-poi-tooltip {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.95);
-    color: #f4cf47;
-    padding: 12px 15px;
-    border-radius: 8px;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 100;
-    min-width: 150px;
-    max-width: 280px;
-    border: 1px solid #d4af37;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: none;
+    position: fixed;
+    background: var(--color-bg);
+    color: var(--color-fantasy-text);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    z-index: 1500;
+    width: min(280px, calc(100vw - var(--space-4)));
+    box-sizing: border-box;
+    border: 1px solid var(--color-fantasy-gold);
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-base);
+    font-size: var(--fs-sm);
     pointer-events: none;
-    margin-bottom: 10px;
 }
 
-.map-poi-tooltip::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 8px;
-    border-style: solid;
-    border-color: #d4af37 transparent transparent transparent;
-}
-
-.map-point-of-interest:hover .map-poi-tooltip,
 .map-poi-tooltip.show {
-    opacity: 1;
-    visibility: visible;
+    display: block;
 }
 
 .tooltip-description {
-    max-width: 200px;
+    display: block;
     margin: 5px 0 0 0;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -294,73 +282,6 @@
 
 .admin-link:hover {
     background: #888;
-}
-
-/* ===== Help System ===== */
-.map-help-container {
-    position: fixed;
-    top: 100px;
-    right: 20px;
-    z-index: 1000;
-}
-
-.map-help-icon {
-    width: 40px;
-    height: 40px;
-    background: #d4af37;
-    color: #222;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1.2em;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s ease;
-}
-
-.map-help-icon:hover {
-    transform: scale(1.1);
-    background: #f4cf47;
-}
-
-.map-help-tooltip {
-    position: absolute;
-    top: 50px;
-    right: 0;
-    width: 350px;
-    background: rgba(0, 0, 0, 0.95);
-    border: 2px solid #d4af37;
-    border-radius: 10px;
-    padding: 20px;
-    display: none;
-}
-
-.map-help-tooltip.show {
-    display: block;
-}
-
-.map-help-tooltip h3 {
-    color: #d4af37;
-    margin-bottom: 15px;
-}
-
-.map-help-tooltip p,
-.map-help-tooltip li {
-    color: #f4cf47;
-    line-height: 1.6;
-}
-
-.tooltip-close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    background: none;
-    border: none;
-    color: #d4af37;
-    font-size: 1.5em;
-    cursor: pointer;
 }
 
 /* ===== Admin Map Controls ===== */
@@ -446,45 +367,6 @@
 
 #move-status.active {
     color: #9c27b0;
-}
-
-/* ===== Types List in Editor ===== */
-.types-section {
-    flex: 0 0 250px;
-}
-
-.types-list {
-    max-height: 200px;
-    overflow-y: auto;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 5px;
-    padding: 10px;
-    margin-bottom: 15px;
-}
-
-.type-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px;
-    color: #f4cf47;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.type-item:last-child {
-    border-bottom: none;
-}
-
-.type-item .type-color {
-    flex-shrink: 0;
-}
-
-.type-item .type-icon {
-    flex-shrink: 0;
-}
-
-.type-item .type-name {
-    flex-grow: 1;
 }
 
 /* ===== Point Edit Modal ===== */
@@ -586,6 +468,40 @@
 @media (max-width: 900px) {
     .place-content-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .map-editor-container .control-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-3);
+    }
+
+    .map-editor-container .control-section h3,
+    .map-editor-container .save-buttons {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .map-view-container,
+    .map-editor-container {
+        padding: var(--space-3);
+    }
+
+    .map-view-title,
+    .map-admin-title {
+        font-size: var(--fs-xl);
+    }
+
+    .map-editor-container .editor-navigation .btn {
+        font-size: var(--fs-sm);
+    }
+
+    .map-selector-controls,
+    .map-selector-group {
+        gap: var(--space-2);
     }
 }
 
@@ -1371,10 +1287,6 @@
     transition: transform 0.3s ease;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-}
-
 .card-image {
     height: 150px;
     overflow: hidden;
@@ -1682,6 +1594,235 @@ textarea.form-control {
     margin-bottom: 20px;
 }
 
+/* Map workspace overrides are scoped to avoid legacy admin styles. */
+.admin-maps-container {
+    padding: 0;
+}
+
+.admin-maps-container .admin-title {
+    margin: 0 0 var(--space-4);
+}
+
+.admin-maps-container .admin-sidebar,
+.admin-maps-container .admin-content {
+    background: var(--color-panel-dark);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    min-width: 0;
+    box-sizing: border-box;
+    color: var(--color-text-invert);
+}
+
+.admin-maps-container .admin-layout {
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.admin-maps-container .section-header {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    border-color: var(--color-border-gold);
+}
+
+.admin-maps-container .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.admin-maps-container .card,
+.admin-maps-container .card:hover {
+    background: var(--color-bg);
+    transform: none;
+    box-shadow: none;
+}
+
+.admin-maps-container .card-title {
+    color: var(--color-fantasy-gold);
+    border-color: var(--color-border-gold);
+}
+
+.admin-maps-container .card-stats,
+.admin-maps-container .card-description,
+.admin-maps-container .stat-label,
+.admin-maps-container .no-items {
+    color: var(--color-text-invert);
+}
+
+.admin-maps-container .btn:hover,
+.map-editor-container .btn:hover {
+    transform: none;
+}
+
+.map-editor-container .editor-navigation {
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-3);
+}
+
+.editor-heading {
+    display: grid;
+    grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+.editor-heading > .btn {
+    justify-self: start;
+}
+
+.editor-heading .map-admin-title {
+    margin: 0;
+}
+
+.map-editor-container .map-selector-controls,
+.map-editor-container .map-selector-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    width: 100%;
+}
+
+.editor-map {
+    min-width: 0;
+}
+
+.map-zoom-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-base);
+}
+
+.map-zoom-controls output {
+    color: var(--color-text-invert);
+    min-width: 4em;
+    text-align: center;
+}
+
+.map-editor-container .map-zoom-viewport {
+    box-sizing: border-box;
+    height: clamp(280px, 60vh, 640px);
+    min-height: 240px;
+    max-height: 80vh;
+    resize: vertical;
+    touch-action: none;
+    cursor: grab;
+}
+
+.map-zoom-viewport.panning {
+    cursor: grabbing;
+}
+
+.map-zoom-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+}
+
+.map-zoom-stage .interactive-map-overlay {
+    pointer-events: auto;
+}
+
+.map-zoom-stage .map-point-of-interest {
+    transform: translate(-50%, -50%) scale(var(--map-marker-scale, 1));
+    transition: box-shadow 0.3s ease;
+    touch-action: none;
+}
+
+.map-zoom-stage .map-point-of-interest:hover {
+    transform: translate(-50%, -50%) scale(calc(var(--map-marker-scale, 1) * 1.3));
+}
+
+.map-zoom-hint {
+    font-family: var(--font-base);
+    font-size: var(--fs-sm);
+    color: var(--color-text-invert);
+    margin: var(--space-2) 0 0;
+}
+
+.editor-workspace {
+    display: grid;
+    grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+}
+
+.map-editor-container .map-admin-controls {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+}
+
+.map-editor-container .control-section {
+    min-width: 0;
+}
+
+.map-editor-container .control-section h3 {
+    margin: 0 0 var(--space-3);
+}
+
+.map-editor-container .control-group {
+    margin-bottom: var(--space-2);
+}
+
+.map-editor-container .control-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+}
+
+.map-editor-container .save-buttons {
+    padding-top: var(--space-2);
+}
+
+.map-editor-container .form-control,
+.map-editor-container .btn {
+    box-sizing: border-box;
+    font-family: var(--font-base);
+}
+
+.map-editor-container .btn {
+    padding: var(--space-2) var(--space-3);
+    margin: 0;
+    font-size: var(--fs-sm);
+}
+
+.map-editor-container .control-buttons .btn {
+    display: block;
+    text-align: center;
+}
+
+.map-editor-container .interactive-map-container {
+    margin: 0;
+}
+
+.map-editor-help {
+    margin-top: var(--space-3);
+    color: var(--color-text-invert);
+    font-family: var(--font-base);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}
+
+.map-editor-help summary {
+    color: var(--color-fantasy-text);
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .editor-workspace,
+    .editor-heading {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
     .admin-layout {
@@ -1704,10 +1845,6 @@ textarea.form-control {
     
     .control-section {
         width: 100%;
-    }
-    
-    .types-section {
-        flex: none;
     }
     
     .form-row {

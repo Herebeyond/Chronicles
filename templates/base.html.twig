@@ -16,21 +16,24 @@
     {# TODO: check every templates and make sure every styles are not in the templates but in public/css/ then add it to the copilot-instructions.md if necessary #}
     {# TODO: make the additional names of the places be displayed one below the other instead of being separated by commas #}
     <body>
+        <div id="global">
+        <div class="site-masthead">
         {% if is_granted('ROLE_PREVIOUS_ADMIN') %}
         <div id="impersonation-banner">
             ⚠️ {{ 'header.impersonation.you_are_impersonating'|trans }} <strong>{{ app.user.username }}</strong>
             <a href="{{ path(app.request.get('_route', 'homepage'), app.request.get('_route_params', {})|merge({'_su': '_exit'})) }}">{{ 'header.impersonation.exit'|trans }}</a>
         </div>
         {% endif %}
-        <div id="global">
             <!-- Header -->
             <div id="header">
+                <div class="header-brand">
                 <img id="icon" src="{{ asset('images/icons/Eye.png') }}" alt="Eye Icon">
                 
                 <div id="divTitre">
                     <span class="Title">The Rift Chronicles</span>
                     <span class="Title">The Forgotten Worlds</span>
                 </div>  
+                </div>
 
                 <nav id="nav">
                     <ul class="menu">
@@ -163,6 +166,7 @@
                     <a href="{{ path('homepage') }}" class="great-library">{{ 'header.library'|trans }}</a>
                 </div>
             </div>
+        </div>
 
             <!-- Main content -->
             {% if app.request.get('_route') == 'homepage' and block('leftContent') is defined %}
@@ -189,7 +193,7 @@
                 </div>
             </div>
             {% else %}
-            <div id="mainText" style="margin: 50px auto; max-width: 1200px;">
+            <div id="mainText" class="page-content {% block content_class %}{% endblock %}">
                 {% for message in app.flashes('success') %}
                     <div class="alert alert-success">{{ message }}</div>
                 {% endfor %}

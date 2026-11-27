@@ -4,6 +4,10 @@
  */
 
 // State variables
+const editor = document.querySelector('.map-editor-container');
+const CONFIG = JSON.parse(editor.dataset.config);
+const initialPoints = JSON.parse(editor.dataset.points);
+const pointTypes = JSON.parse(editor.dataset.types);
 let addMode = false;
 let moveMode = false;
 let points = [];
@@ -23,6 +27,7 @@ function initializeEditor() {
     // Load initial points
     points = [...initialPoints];
     drawAllPoints();
+    MapZoom.bind(mapContainer, () => !addMode);
     
     // Setup overlay click handler for adding points
     if (mapOverlay) {
@@ -32,8 +37,11 @@ function initializeEditor() {
     // Setup keyboard shortcuts
     document.addEventListener('keydown', handleKeyDown);
     
-    // Setup help system
-    setupAdminHelpSystem();
+    document.getElementById('add-mode-btn').addEventListener('click', toggleAddMode);
+    document.getElementById('move-mode-btn').addEventListener('click', toggleMoveMode);
+    document.getElementById('save-btn').addEventListener('click', saveAllPoints);
+    document.getElementById('clear-points-btn').addEventListener('click', clearAllPoints);
+    document.getElementById('map-selector').addEventListener('change', changeEditorMap);
     
     // Warn before leaving with unsaved changes
     window.addEventListener('beforeunload', function(e) {
@@ -148,18 +156,7 @@ function createPointElement(point) {
         ${point.description ? `<p class="tooltip-description">${escapeHtml(point.description.substring(0, 100))}...</p>` : ''}
     `;
     
-    // Add hover events
-    pointElement.addEventListener('mouseenter', function() {
-        if (!draggedPoint) {
-            this.classList.add('active');
-            tooltip.classList.add('show');
-        }
-    });
-    
-    pointElement.addEventListener('mouseleave', function() {
-        this.classList.remove('active');
-        tooltip.classList.remove('show');
-    });
+    MapTooltips.bind(pointElement, tooltip);
     
     // Add click event for editing
     pointElement.addEventListener('click', function(e) {
@@ -170,8 +167,10 @@ function createPointElement(point) {
     });
     
     // Add drag events for move mode
-    pointElement.addEventListener('mousedown', function(e) {
-        if (moveMode) {
+    pointElement.addEventListener('pointerdown', function(e) {
+        if (moveMode && e.button === 0 && !draggedPoint) {
+            MapTooltips.hide();
+            pointElement.setPointerCapture(e.pointerId);
             startDragging(e, point, pointElement);
         }
     });
@@ -194,6 +193,7 @@ function drawAllPoints() {
  * Clear all points from DOM
  */
 function clearPointsFromDOM() {
+    MapTooltips.hide();
     if (mapOverlay) {
         mapOverlay.innerHTML = '';
     }
@@ -212,12 +212,12 @@ function toggleAddMode() {
     const addBtn = document.getElementById('add-mode-btn');
     
     if (addMode) {
-        statusSpan.textContent = 'Actif';
+        statusSpan.textContent = statusSpan.dataset.active;
         statusSpan.classList.add('active');
         addBtn.classList.add('active');
         mapOverlay.classList.add('clickable');
     } else {
-        statusSpan.textContent = 'Inactif';
+        statusSpan.textContent = statusSpan.dataset.inactive;
         statusSpan.classList.remove('active');
         addBtn.classList.remove('active');
         mapOverlay.classList.remove('clickable');
@@ -237,13 +237,13 @@ function toggleMoveMode() {
     const moveBtn = document.getElementById('move-mode-btn');
     
     if (moveMode) {
-        statusSpan.textContent = 'Actif';
+        statusSpan.textContent = statusSpan.dataset.active;
         statusSpan.classList.add('active');
         moveBtn.classList.add('move-active');
         mapOverlay.classList.add('move-mode');
         enablePointDragging();
     } else {
-        statusSpan.textContent = 'Inactif';
+        statusSpan.textContent = statusSpan.dataset.inactive;
         statusSpan.classList.remove('active');
         moveBtn.classList.remove('move-active');
         mapOverlay.classList.remove('move-mode');
@@ -255,17 +255,29 @@ function toggleMoveMode() {
  * Enable point dragging
  */
 function enablePointDragging() {
-    document.addEventListener('mousemove', handleDragMove);
-    document.addEventListener('mouseup', handleDragEnd);
+    document.addEventListener('pointermove', handleDragMove);
+    document.addEventListener('pointerup', handleDragEnd);
+    document.addEventListener('pointercancel', cancelPointDrag);
 }
 
 /**
  * Disable point dragging
  */
 function disablePointDragging() {
-    document.removeEventListener('mousemove', handleDragMove);
-    document.removeEventListener('mouseup', handleDragEnd);
-    draggedPoint = null;
+    document.removeEventListener('pointermove', handleDragMove);
+    document.removeEventListener('pointerup', handleDragEnd);
+    document.removeEventListener('pointercancel', cancelPointDrag);
+    cancelPointDrag();
+}
+
+function cancelPointDrag(event) {
+    if (event && draggedPoint && event.pointerId !== draggedPoint.pointerId) return;
+    if (draggedPoint) {
+        draggedPoint.element.style.left = draggedPoint.point.x + '%';
+        draggedPoint.element.style.top = draggedPoint.point.y + '%';
+        draggedPoint.element.classList.remove('dragging');
+        draggedPoint = null;
+    }
 }
 
 /**
@@ -273,7 +285,7 @@ function disablePointDragging() {
  */
 function startDragging(e, point, element) {
     e.preventDefault();
-    draggedPoint = { point: point, element: element };
+    draggedPoint = { point: point, element: element, pointerId: e.pointerId };
     element.classList.add('dragging');
     
     const rect = mapOverlay.getBoundingClientRect();
@@ -287,7 +299,7 @@ function startDragging(e, point, element) {
  * Handle drag move
  */
 function handleDragMove(e) {
-    if (!draggedPoint) return;
+    if (!draggedPoint || e.pointerId !== draggedPoint.pointerId) return;
     
     const rect = mapOverlay.getBoundingClientRect();
     let newX = ((e.clientX - rect.left - dragOffset.x) / rect.width) * 100;
@@ -305,7 +317,7 @@ function handleDragMove(e) {
  * Handle drag end
  */
 function handleDragEnd(e) {
-    if (!draggedPoint) return;
+    if (!draggedPoint || e.pointerId !== draggedPoint.pointerId) return;
     
     const rect = mapOverlay.getBoundingClientRect();
     let newX = ((e.clientX - rect.left - dragOffset.x) / rect.width) * 100;
@@ -520,10 +532,10 @@ function updateSaveButtonStatus() {
     if (saveBtn) {
         if (hasUnsavedChanges) {
             saveBtn.style.background = '#ff6600';
-            saveBtn.innerHTML = '💾 Sauvegarder *';
+            saveBtn.textContent = saveBtn.dataset.label + ' *';
         } else {
             saveBtn.style.background = '';
-            saveBtn.innerHTML = '💾 Sauvegarder';
+            saveBtn.textContent = saveBtn.dataset.label;
         }
     }
 }
@@ -551,30 +563,6 @@ function handleKeyDown(e) {
         if (addMode) toggleAddMode();
         if (moveMode) toggleMoveMode();
         closePointEditModal();
-    }
-}
-
-/**
- * Setup admin help system
- */
-function setupAdminHelpSystem() {
-    const helpTrigger = document.getElementById('admin-help-trigger');
-    const helpContent = document.getElementById('admin-help-content');
-    
-    if (helpTrigger && helpContent) {
-        helpTrigger.addEventListener('click', function() {
-            helpContent.classList.toggle('show');
-        });
-    }
-}
-
-/**
- * Hide admin help
- */
-function hideAdminHelp() {
-    const helpContent = document.getElementById('admin-help-content');
-    if (helpContent) {
-        helpContent.classList.remove('show');
     }
 }
 
@@ -625,14 +613,20 @@ function escapeHtml(text) {
 /**
  * Change editor map
  */
-function changeEditorMap(mapId) {
+function changeEditorMap() {
     if (hasUnsavedChanges) {
         if (!confirm('Vous avez des modifications non sauvegardées. Voulez-vous vraiment changer de carte ?')) {
+            document.getElementById('map-selector').value = CONFIG.mapId;
             return;
         }
     }
-    window.location.href = `/admin/maps/${mapId}/editor`;
+    const selector = document.getElementById('map-selector');
+    window.location.href = selector.selectedOptions[0].dataset.url;
 }
 
 // Initialize when DOM is ready
-document.addEventListener('DOMContentLoaded', initializeEditor);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeEditor);
+} else {
+    initializeEditor();
+}

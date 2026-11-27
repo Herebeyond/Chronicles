@@ -6,6 +6,10 @@ framework:
     translator:
         default_path: '%kernel.project_dir%/translations'
         fallbacks: ['fr']
+    assets:
+        packages:
+            map_editor:
+                version: 'editor-zoom-1'
 
     # Note that the session will be started ONLY if you read or write from it.
     session: true
